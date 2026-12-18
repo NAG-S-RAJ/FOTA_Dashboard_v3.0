@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="static/images/logo_WithoutText.png?v=2" sizes="32x32" type="image/png">
+<title>FOTA Campaign Manager</title>
+<link rel="stylesheet" href="static/css/styles.css?v=13">
+</head>
+
+<body class="dashboardPage">
+<header class="dashboardHeader">
+    <div class="dashboardHeaderInner">
+        <a class="dashboardBrand" href="index.html" aria-label="OTA Platform dashboard">
+            <img src="static/images/logo.png" alt="Bosch" class="dashboardBrandImage">
+            <span class="dashboardBrandDivider"></span>
+            <span><strong>OTA Platform</strong><small>Firmware operations</small></span>
+        </a>
+        <div class="dashboardUtilities">
+            <span class="connectionPill" id="systemConnection" data-state="checking">
+                <span class="connectionDot" aria-hidden="true"></span>
+                <span id="systemStatus" role="status">Connecting</span>
+            </span>
+            <span class="connectionPill" id="databaseConnection" data-state="checking">
+                <span class="connectionDot" aria-hidden="true"></span>
+                <span id="databaseStatus" role="status">Database checking</span>
+            </span>
+            <button class="dashboardLogout" onclick="logout()">Log out</button>
+        </div>
+    </div>
+    <nav class="dashboardNav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="registered_tbms.html">Vehicles</a>
+        <a href="CampaignHistory.html">Campaigns</a>
+        <a href="firmware_repository.html">Firmware repository</a>
+        <a href="sgw_traffic.html">SGW Logs</a>
+    </nav>
+</header>
+
+<main class="dashboardMain">
+    <div class="dashboardHeading">
+        <div><p class="dashboardEyebrow">Operations</p><h1>Dashboard</h1></div>
+        <div class="dashboardHeadingActions">
+            <time id="dashboardDate"></time>
+            <a class="dashboardCreate" href="createCampaign.html">Create campaign</a>
+        </div>
+    </div>
+    <section class="dashboardMetrics" aria-label="Deployment summary">
+        <div class="dashboardMetric"><span>Connected vehicles</span><strong id="onlineCount">0</strong></div>
+        <div class="dashboardMetric"><span>Pending approvals</span><strong id="pendingCount">0</strong></div>
+        <div class="dashboardMetric"><span>Total campaigns</span><strong id="campaignCount">0</strong></div>
+        <div class="dashboardMetric"><span>Executed campaigns</span><strong id="completedMetric">0</strong></div>
+    </section>
+<div class="dashboardOverviewGrid">
+<section class="campaignOverview" aria-labelledby="campaignOverviewTitle">
+    <div class="dashboardSectionHeading">
+        <h2 id="campaignOverviewTitle">Campaign distribution</h2>
+        <a href="CampaignHistory.html">View campaigns <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <p id="campaignLoadStatus" role="status"></p>
+    <div class="campaignChartLayout">
+        <div class="campaignChartFrame">
+            <canvas id="campaignStatusChart" role="img" aria-label="Campaign status distribution; totals in the adjacent legend"></canvas>
+            <p id="campaignChartEmpty">Loading campaigns...</p>
+        </div>
+        <div class="campaignBreakdown">
+            <div id="campaignSummary" class="campaignSummary"></div>
+            <ul id="campaignLegend" class="campaignLegend" aria-label="Campaign status totals"></ul>
+        </div>
+    </div>
+</section>
+<div class="dashboardVehiclesGrid">
+    <section class="dashboardVehiclesPanel" aria-labelledby="pendingTitle">
+        <div class="dashboardSectionHeading"><h2 id="pendingTitle">Pending approvals</h2><span class="dashboardSectionTag">Registration</span></div>
+        <div id="pendingList" class="dashboardVehicleList"><p class="dashboardEmpty">Loading requests...</p></div>
+    </section>
+    <section class="dashboardVehiclesPanel" aria-labelledby="connectedTitle">
+        <div class="dashboardSectionHeading"><h2 id="connectedTitle">Connected vehicles</h2><a href="registered_tbms.html">View all <span aria-hidden="true">&rarr;</span></a></div>
+        <div id="tbmList" class="dashboardVehicleList"><p class="dashboardEmpty">Loading vehicles...</p></div>
+    </section>
+</div>
+</div>
+<section class="dashboardActivity" aria-labelledby="activityTitle">
+    <div class="dashboardSectionHeading">
+        <div class="dashboardActivityTitle"><h2 id="activityTitle">Live activity</h2><span class="dashboardSectionTag" id="activityStatus">Connecting</span></div>
+        <div class="dashboardActivityActions">
+            <button class="dashboardDownload" onclick="downloadLogs()">Download logs<span aria-hidden="true">&darr;</span></button>
+            <button class="dashboardDownload" id="clearLogsButton" onclick="clearLogs()">Clear logs</button>
+        </div>
+    </div>
+    <div id="logs" role="region" aria-label="Activity log" tabindex="0"></div>
+</section>
+<footer class="dashboardFooter"><span>Bosch Engineering Demo <span class="dashboardFooterDivider">/</span> FOTA Platform 2.0</span><span id="dashboardRefreshed">Awaiting server response</span></footer>
+</main>
+<script src="static/js/common.js?v=8"></script>
+<script src="static/js/dashboard.js?v=7"></script></body>
+</html>

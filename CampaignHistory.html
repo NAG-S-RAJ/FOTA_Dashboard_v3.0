@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="static/images/logo_WithoutText.png?v=2" sizes="32x32" type="image/png">
+<title>Campaign History</title>
+<link rel="stylesheet" href="static/css/styles.css?v=13">
+<link rel="stylesheet" href="static/css/CamapignHistory.css?v=6">
+
+</head>
+
+<body class="dashboardPage workspacePage campaignsPage">
+
+<div class="header" id="platformHeader">
+
+    <div class="headerLeft">
+
+        <img
+            src="static/images/logo.png"
+            class="headerLogo"
+            alt="Bosch Logo">
+
+        <div>
+
+            <div class="logo">
+                OTA Platform
+            </div>
+
+            <div class="subtitle">
+                Firmware Over-The-Air Campaign Management
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="navMenu">
+
+        <button class="navBtn active"
+        onclick="window.location='index.html'">
+            Dashboard
+        </button>
+
+        <button class="navBtn active"
+        onclick="window.location='registered_tbms.html'">
+            Registered Vehicles
+        </button>
+
+        <button class="navBtn active"
+        onclick="window.location='createCampaign.html'">
+            Create Campaign
+        </button>
+
+        <button class="navBtn"
+        onclick="window.location='CampaignHistory.html'">
+            Campaign History
+        </button>
+
+        <button class="navBtn active"
+        onclick="window.location='firmware_repository.html'">
+            Firmware Repository
+        </button>
+
+        <button
+        class="logoutBtn"
+        onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="container">
+
+<!-- Page Title -->
+
+<div class="pageTitle">
+
+<h1>
+
+Campaign History
+
+</h1>
+
+<p>
+
+Monitor firmware deployment campaigns and update progress.
+
+</p>
+
+</div>
+
+
+<!-- KPI -->
+
+<div class="kpiRow">
+
+<div class="kpi">
+
+<div
+class="kpiValue"
+id="campaignCount">
+
+0
+
+</div>
+
+<div class="kpiLabel">
+
+Total Campaigns
+
+</div>
+
+</div>
+
+
+<div class="kpi">
+
+<div
+class="kpiValue"
+id="runningCount">
+
+0
+
+</div>
+
+<div class="kpiLabel">
+
+Running Campaigns
+
+</div>
+
+</div>
+
+
+<div class="kpi">
+
+<div
+class="kpiValue"
+id="completedCount">
+
+0
+
+</div>
+
+<div class="kpiLabel">
+
+Completed
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Card -->
+
+<section class="campaignOverview" aria-labelledby="campaignOverviewTitle">
+    <h2 id="campaignOverviewTitle">Campaign Status</h2>
+    <p id="campaignLoadStatus" role="status"></p>
+    <div class="campaignChartLayout">
+        <div class="campaignChartFrame">
+            <canvas id="campaignStatusChart" role="img" aria-label="Campaign status distribution; totals in the adjacent legend"></canvas>
+            <p id="campaignChartEmpty">Loading campaigns...</p>
+        </div>
+        <div class="campaignBreakdown">
+            <div id="campaignSummary" class="campaignSummary"></div>
+            <ul id="campaignLegend" class="campaignLegend" aria-label="Campaign status totals"></ul>
+        </div>
+    </div>
+</section>
+
+<div class="campaignListSection">
+
+<div class="campaignListHeading">
+    <h2>Campaign List</h2>
+    <span>Newest first</span>
+</div>
+
+<div class="toolbar">
+
+<input
+
+id="searchCampaign"
+
+placeholder="Search campaign name, ID or VIN"
+
+aria-label="Search campaigns">
+
+<select id="campaignStatusFilter" aria-label="Filter by campaign status">
+    <option value="">All statuses</option>
+    <option value="active">Active</option>
+    <option value="created">Created</option>
+    <option value="failed">Failed</option>
+    <option value="stopped">Stopped</option>
+    <option value="closed">Closed</option>
+    <option value="executed">Completed</option>
+    <option value="other">Other</option>
+</select>
+
+<input id="campaignVehicleFilter" type="search" placeholder="Exact vehicle VIN" aria-label="Filter by exact vehicle VIN">
+
+<select id="campaignDateFilter" aria-label="Filter by campaign age">
+    <option value="0">Any time</option>
+    <option value="7">Last 7 days</option>
+    <option value="30">Last 30 days</option>
+    <option value="90">Last 90 days</option>
+</select>
+
+<button
+
+class="primary"
+
+onclick="loadCampaigns()">
+
+Refresh
+
+</button>
+
+</div>
+
+
+<div id="campaignList" class="campaignContainer">
+
+<!-- Campaign cards will be added here by JavaScript -->
+
+</div>
+
+<div id="campaignPagination" class="listPagination" hidden>
+    <span id="campaignVisibleCount" role="status"></span>
+    <div class="campaignPageActions">
+        <button id="previousCampaignPage" class="secondary" type="button" aria-controls="campaignList">Previous</button>
+        <button id="nextCampaignPage" class="secondary" type="button" aria-controls="campaignList">Next</button>
+    </div>
+</div>
+
+
+</div>
+
+</div>
+
+
+<div class="footer">
+
+Bosch Engineering Demo • FOTA Platform 2.0
+
+</div>
+
+<script src="static/js/common.js?v=8"></script>
+<script src="static/js/campaign_history.js?v=11"></script>
+
+</body>
+
+</html>

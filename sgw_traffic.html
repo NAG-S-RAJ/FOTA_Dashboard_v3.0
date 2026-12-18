@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="static/images/logo_WithoutText.png?v=2" sizes="32x32" type="image/png">
+    <title>SGW Logs</title>
+    <link rel="stylesheet" href="static/css/styles.css?v=13">
+    <link rel="stylesheet" href="static/css/sgw_traffic.css?v=2">
+</head>
+<body class="dashboardPage workspacePage trafficPage">
+<div id="platformHeader"></div>
+<main class="container trafficWorkspace">
+    <header class="trafficHeading">
+        <div>
+            <p class="trafficEyebrow">Diagnostics / Ethernet</p>
+            <h1>SGW Communication</h1>
+        </div>
+        <div class="trafficStatus" role="status" aria-live="polite">
+            <span class="trafficStatusDot" id="trafficStatusDot" data-state="connecting"></span>
+            <span id="trafficStatus">Connecting</span>
+        </div>
+    </header>
+
+    <section class="trafficControls" aria-label="Traffic filters">
+        <div class="trafficSearch">
+            <label for="trafficSearch">Filter packets</label>
+            <input id="trafficSearch" type="search" placeholder="IP, port or message" autocomplete="off">
+        </div>
+        <div class="trafficSelect">
+            <label for="trafficProtocol">Protocol</label>
+            <select id="trafficProtocol">
+                <option value="">All protocols</option>
+                <option>TCP</option><option>UDP</option><option>DNS</option><option>DoIP</option>
+                <option>UDS</option><option>SOME/IP</option><option>ICMP</option><option>ARP</option><option>HTTP</option>
+            </select>
+        </div>
+        <button type="button" class="trafficClear" id="trafficClear">Clear filters</button>
+    </section>
+
+    <section class="trafficPackets" aria-labelledby="packetsHeading">
+        <div class="trafficSectionHeading">
+            <div class="trafficSectionTitle"><h2 id="packetsHeading">Packets</h2><span id="trafficCount">0 shown / 0 available</span></div>
+            <span class="trafficSourceLabel">Live SGW summaries</span>
+        </div>
+        <p id="trafficOmitted" class="trafficWarning" role="status" hidden>Some packet summaries were omitted by the server.</p>
+        <div class="trafficTableScroll" id="trafficTableScroll" tabindex="0" aria-label="SGW packet list">
+            <table class="trafficTable">
+                <colgroup><col class="colNumber"><col class="colTime"><col class="colAddress"><col class="colAddress"><col class="colProtocol"><col class="colLength"><col></colgroup>
+                <thead><tr><th scope="col" title="Position in the current log, not the original capture frame number">No.</th><th scope="col">Time</th><th scope="col">Source</th><th scope="col">Destination</th><th scope="col">Protocol</th><th scope="col">Length</th><th scope="col">Info</th></tr></thead>
+                <tbody id="trafficRows"><tr><td class="trafficEmpty" colspan="7">Waiting for SGW traffic...</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="trafficDetails" aria-labelledby="detailsHeading">
+        <div class="trafficSectionHeading"><div class="trafficSectionTitle"><h2 id="detailsHeading">Packet details</h2><span id="trafficSelected"></span></div></div>
+        <div id="trafficDetails" class="trafficDetailsBody"><p class="trafficEmptyDetail">No packet selected.</p></div>
+    </section>
+    <footer class="trafficFooter"><span>Bosch Engineering Demo / FOTA Platform 2.0</span><span id="trafficUpdated">Awaiting server response</span></footer>
+</main>
+<script src="static/js/common.js?v=8"></script>
+<script src="static/js/sgw_traffic.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+.firmwareHeading { align-items: flex-end; flex-direction: row !important; justify-content: space-between; gap: 24px; }
+    .firmwareEyebrow, .sectionKicker { display: block; color: var(--dash-accent); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .firmwareHeading h1 { margin-top: 7px; }
+    .repositoryStatus { display: inline-flex; align-items: center; gap: 8px; color: var(--dash-muted); font-size: 12px; white-space: nowrap; }
+    .repositoryStatus span { width: 7px; height: 7px; border-radius: 50%; background: var(--dash-accent); box-shadow: 0 0 0 4px rgba(120, 219, 197, .1); }
+    .firmwareWorkspace { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px; }
+    .firmwarePage .card { padding: 22px 0 24px; }
+    .sectionIntro p { color: var(--dash-muted); font-size: 12px; line-height: 1.5; margin-top: 6px; }
+    .sectionIntro h2, .sectionHeader h2 { margin: 6px 0 0; }
+    .uploadFields { display: grid; grid-template-columns: .75fr .9fr 1.35fr; gap: 14px; margin-top: 22px; }
+    .uploadFields .formGroup { min-width: 0; }
+    .uploadFields label { margin: 0 0 8px; }
+    .uploadFields input, .uploadFields select { margin: 0; }
+    .uploadActions { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--dash-line); }
+    .uploadActions span { color: var(--dash-muted); font-size: 11px; }
+    .uploadActions strong { color: #cbd8d2; font-weight: 500; }
+    .uploadActions button { margin: 0; }
+    .sectionHeader, .consoleHeader { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .releaseLegend, .historyType { color: var(--dash-muted); font-size: 11px; }
+    .latestPanel #latestFirmwareList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+    .latestItem { min-width: 0; background: #1a2320; border: 1px solid #2d4039; border-top: 2px solid #4e8d73; border-radius: 3px; padding: 15px; }
+    .latestItem h3 { color: var(--dash-accent); font-size: 14px; font-weight: 500; margin-bottom: 12px; }
+    .latestItem p { color: #b9c9c1; font-size: 11px; line-height: 1.7; overflow-wrap: anywhere; }
+    .latestItem p b { color: #82948c; font-weight: 500; }
+    .latestItem .downloadBtn { width: 100%; margin-top: 14px; font-size: 11px; padding: 8px 10px; }
+    .firmwareMuted { display: block; color: var(--dash-muted); font-size: 11px; margin-top: 14px; }
+    .historySection { margin-top: 4px; padding-top: 24px; border-top: 1px solid var(--dash-line); }
+    .historyHeading { margin-bottom: 18px; }
+    .historyHeading h2 { margin-top: 6px; }
+    .historyHeading button { margin: 0; }
+    .historyGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    .historyPanel { min-width: 0; }
+    .historyPanel .consoleHeader { padding-bottom: 13px; border-bottom: 1px solid var(--dash-line); }
+    .ecuHeading { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .ecuHeading h3 { color: var(--dash-text); font-size: 15px; font-weight: 500; white-space: nowrap; }
+    .firmwareListContainer { height: auto !important; min-height: 74px; max-height: 260px; overflow-y: auto; padding-right: 6px; }
+    .firmwareListContainer::-webkit-scrollbar { width: 6px; }
+    .firmwareListContainer::-webkit-scrollbar-track { background: transparent; }
+    .firmwareListContainer::-webkit-scrollbar-thumb { background: #46504f; border-radius: 10px; }
+    .historyItem { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--dash-line); }
+    .historyLeft { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .historyLeft b { color: #d8e4dd; font-size: 12px; font-weight: 500; overflow-wrap: anywhere; }
+    .historyLeft span { color: var(--dash-muted); font-size: 11px; }
+    .historyRight { flex-shrink: 0; }
+    .historyRight .downloadBtn { margin: 0; font-size: 11px; padding: 8px 11px; }
+    .firmwarePage .platformEmpty { padding: 30px 10px; }
+    @media (max-width: 760px) {
+        .firmwareHeading { align-items: flex-start; flex-direction: column; gap: 14px; }
+        .firmwareWorkspace, .historyGrid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+        .uploadFields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .uploadFields .fileField { grid-column: 1 / -1; }
+        .latestPanel { margin-top: 0; }
+        .historySection { margin-top: 18px; }
+        .historyPanel + .historyPanel { margin-top: 24px; }
+    }
+    @media (max-width: 480px) {
+        .uploadFields, .latestPanel #latestFirmwareList { grid-template-columns: minmax(0, 1fr); }
+        .uploadFields .fileField { grid-column: auto; }
+        .uploadActions { align-items: stretch; flex-direction: column; }
+        .uploadActions button { width: 100%; }
+        .historyHeading { align-items: flex-start; flex-direction: column; }
+        .historyItem { align-items: flex-start; flex-direction: column; gap: 12px; }
+        .historyRight, .historyRight .downloadBtn { width: 100%; }
+    }

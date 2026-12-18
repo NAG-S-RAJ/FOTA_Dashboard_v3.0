@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="static/images/logo_WithoutText.png?v=2" sizes="32x32" type="image/png">
+<title>Create Campaign</title>
+<link rel="stylesheet" href="static/css/styles.css?v=13">
+<link rel="stylesheet" href="static/css/createCampaign.css?v=9">
+
+</head>
+
+<body class="dashboardPage workspacePage createPage">
+
+<div class="header" id="platformHeader">
+
+    <div class="headerLeft">
+
+    <img
+        src="static/images/logo.png"
+        class="headerLogo"
+        alt="Bosch Logo">
+
+        <div>
+
+            <div class="logo">
+                OTA Platform
+            </div>
+
+            <div class="subtitle">
+                Firmware Over-The-Air Campaign Management
+            </div>
+
+        </div>
+
+    </div>
+    <div style="display:flex;gap:10px;">
+
+    <div class="navMenu">
+
+    <button
+        class="navBtn active"
+        onclick="window.location='index.html'">
+
+        Dashboard
+
+    </button>
+
+    <button
+        class="navBtn active"
+        onclick="window.location='registered_tbms.html'">
+
+        Registered Vehicles
+
+    </button>
+
+    <button
+        class="navBtn"
+        onclick="window.location='createCampaign.html'">
+
+        Create Campaign
+
+    </button>
+
+    <button
+        class="navBtn active"
+        onclick="window.location='CampaignHistory.html'">
+
+        Campaign History
+
+    </button>
+
+    <button
+        class="navBtn active"
+        onclick="window.location='firmware_repository.html'">
+
+        Firmware Repository
+
+    </button>
+
+    <button
+        class="logoutBtn"
+        onclick="logout()">
+
+        Logout
+
+    </button>
+
+</div>
+
+</div>
+</div>
+
+<div class="container">
+
+<div class="pageTitle"><h1>Create Campaign</h1><p>Prepare a firmware deployment for a registered vehicle.</p></div>
+
+<div class="campaignWorkspace">
+<form class="campaignForm" id="createCampaignForm" autocomplete="off" onsubmit="createCampaign(); return false;">
+
+<h2>Campaign details</h2>
+
+<div class="campaignDetailsGrid">
+<div class="formField">
+
+<label for="vin">
+    Target Vehicle
+</label>
+
+<select
+    id="vin"
+    onchange="loadCurrentVersions()">
+
+    <option value="">
+        Select Registered VIN
+    </option>
+
+</select>
+
+</div>
+<div class="formField">
+
+<label for="campaignId">
+    Campaign ID
+</label>
+
+<input
+    type="text"
+    id="campaignId"
+    placeholder="Example: CMP_{VIN}_{DDMMYYYY}_{HHMM}">
+
+</div>
+<div class="formField">
+
+<label for="campaignName">
+    Campaign Name
+</label>
+
+<input
+    type="text"
+    id="campaignName"
+    placeholder="Campaign Name">
+
+</div>
+</div>
+
+<div class="platformSectionHeading"><h2>Target control units</h2></div>
+<div class="ecuGrid">
+
+<div class="ecuSection" data-enabled="false">
+
+    <div class="ecuCardHeading">
+        <div class="ecuCardIdentity">
+            <span class="ecuIcon" aria-hidden="true">SG</span>
+            <div><span class="ecuCardEyebrow">Gateway control</span><h3>SGW ECU</h3></div>
+        </div>
+        <span class="ecuSelectionState" id="sgwSelectionState" data-selected="false">Not selected</span>
+    </div>
+
+    <div class="currentVersion">
+
+        Current Version :
+        <span id="currentSGW">--</span>
+
+    </div>
+
+    <div class="ecuToggle">
+
+        <input
+            type="checkbox"
+            id="enableSGW">
+
+        <label for="enableSGW">
+            Update SGW
+        </label>
+
+    </div>
+
+    <label for="sgwVersion">
+        Target Version
+    </label>
+
+    <input
+        type="text"
+        id="sgwVersion"
+        placeholder="e.g. 3.0">
+
+    <label for="sgwFirmware">
+        Firmware File
+    </label>
+
+    <input
+        type="file"
+        id="sgwFirmware"
+        accept=".bin">
+
+</div>
+
+<div class="ecuSection" data-enabled="false">
+
+    <div class="ecuCardHeading">
+        <div class="ecuCardIdentity">
+            <span class="ecuIcon" aria-hidden="true">SP</span>
+            <div><span class="ecuCardEyebrow">Vehicle control</span><h3>SPAAK ECU</h3></div>
+        </div>
+        <span class="ecuSelectionState" id="spaakSelectionState" data-selected="false">Not selected</span>
+    </div>
+
+    <div class="currentVersion">
+
+        Current Version :
+        <span id="currentSPAAK">--</span>
+
+    </div>
+
+    <div class="ecuToggle">
+
+        <input
+            type="checkbox"
+            id="enableSPAAK">
+
+        <label for="enableSPAAK">
+            Update SPAAK
+        </label>
+
+    </div>
+
+    <label for="spaakVersion">
+        Target Version
+    </label>
+
+    <input
+        type="text"
+        id="spaakVersion"
+        placeholder="e.g. 3.0">
+
+    <label for="spaakFirmware">
+        Firmware File
+    </label>
+
+    <input
+        type="file"
+        id="spaakFirmware"
+        accept=".bin">
+
+</div>
+
+</div>
+
+<details class="advancedSettings">
+<summary>Advanced settings <span>(optional)</span></summary>
+
+<div class="advancedRow">
+    <span class="advancedLabel" id="initiationLabel">Server Initiated</span>
+    <div class="segmented" role="radiogroup" aria-labelledby="initiationLabel">
+        <input type="radio" name="initiation" id="initiationImmediate" value="immediate" checked>
+        <label for="initiationImmediate">Immediate</label>
+        <input type="radio" name="initiation" id="initiationScheduled" value="scheduled">
+        <label for="initiationScheduled">Scheduled</label>
+    </div>
+</div>
+<p class="advancedHint" id="initiationHint"></p>
+
+<div class="advancedRow" id="schedulerRow" hidden>
+    <label class="advancedLabel" for="scheduledAtDisplay">Scheduled Start</label>
+    <div class="schedulePickerWrap">
+        <input type="text" id="scheduledAtDisplay" class="advancedInput scheduleDisplay"
+            placeholder="Select date and time" readonly aria-haspopup="dialog" aria-controls="schedulePicker">
+        <input type="hidden" id="scheduledAt">
+        <div class="schedulePicker" id="schedulePicker" role="dialog" aria-label="Choose scheduled start" hidden></div>
+    </div>
+</div>
+
+<div class="advancedRow">
+    <span class="advancedLabel" id="retryModeLabel">Retry</span>
+    <div class="segmented" role="radiogroup" aria-labelledby="retryModeLabel">
+        <input type="radio" name="retryMode" id="retryLimited" value="limited">
+        <label for="retryLimited">Limited</label>
+        <input type="radio" name="retryMode" id="retryNone" value="none" checked>
+        <label for="retryNone">None</label>
+    </div>
+</div>
+
+<div class="advancedRow" id="retryCountRow" hidden>
+    <label class="advancedLabel" for="retryCount">Number of Retries</label>
+    <input type="number" id="retryCount" class="advancedInput" min="1" max="10" step="1" value="3">
+</div>
+
+<div class="advancedRow">
+    <label class="advancedLabel" for="campaignDescription">Description</label>
+    <textarea id="campaignDescription" class="advancedTextarea" maxlength="1000" rows="4"></textarea>
+</div>
+</details>
+
+<div class="campaignFormActions">
+
+<button
+type="button"
+class="secondary"
+onclick="window.location='CampaignHistory.html'">
+
+Cancel
+
+</button>
+
+<button
+type="submit"
+id="createCampaignButton"
+class="primary"
+>
+
+Create Campaign
+
+</button>
+
+</div>
+
+</form>
+
+<aside class="campaignPreview" aria-labelledby="campaignPreviewTitle">
+    <div class="campaignPreviewHeader">
+        <span class="campaignPreviewEyebrow"><span aria-hidden="true"></span> Live preview</span>
+        <span id="campaignReadiness" class="campaignReadiness" data-state="draft" role="status" aria-live="polite">Draft</span>
+    </div>
+    <div class="deploymentMap" aria-hidden="true">
+        <div class="deploymentVehicle">VIN</div>
+        <span class="deploymentConnector"></span>
+        <div class="deploymentTargets">
+            <span data-preview-chip="SGW" data-selected="false">SGW</span>
+            <span data-preview-chip="SPAAK" data-selected="false">SPAAK</span>
+        </div>
+    </div>
+    <h2 id="campaignPreviewTitle">New firmware campaign</h2>
+    <p id="previewCampaignId" class="previewCampaignId">Campaign ID will appear here</p>
+    <dl class="campaignPreviewFacts">
+        <div><dt>Target vehicle</dt><dd id="previewVin">Choose a vehicle</dd></div>
+        <div><dt>Control units</dt><dd id="previewEcuCount">0 selected</dd></div>
+        <div><dt>Launch plan</dt><dd id="previewLaunch">Immediate</dd></div>
+    </dl>
+    <div class="previewPackages" aria-label="Selected firmware packages">
+        <div class="previewPackage" data-preview-ecu="SGW" data-selected="false">
+            <span class="previewPackageDot" aria-hidden="true"></span>
+            <span class="previewPackageName">SGW</span>
+            <span id="previewSGW" class="previewPackageValue">Not selected</span>
+        </div>
+        <div class="previewPackage" data-preview-ecu="SPAAK" data-selected="false">
+            <span class="previewPackageDot" aria-hidden="true"></span>
+            <span class="previewPackageName">SPAAK</span>
+            <span id="previewSPAAK" class="previewPackageValue">Not selected</span>
+        </div>
+    </div>
+    <section class="campaignSetup" aria-labelledby="campaignSetupTitle">
+        <div class="campaignSetupHeading">
+            <h3 id="campaignSetupTitle">Setup progress</h3>
+            <strong id="campaignProgressText">0% ready</strong>
+        </div>
+        <div id="campaignProgress" class="campaignProgress" role="progressbar"
+             aria-label="Campaign setup progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="campaignProgressBar"></span>
+        </div>
+        <ol class="campaignSetupSteps">
+            <li data-step="details" data-state="active"><span>01</span> Campaign details</li>
+            <li data-step="firmware" data-state="waiting"><span>02</span> Firmware packages</li>
+            <li data-step="launch" data-state="waiting"><span>03</span> Launch plan</li>
+        </ol>
+    </section>
+</aside>
+</div>
+
+</div>
+
+<div class="footer">
+
+Bosch Engineering Demo • FOTA Platform 2.0
+
+</div>
+
+<script src="static/js/common.js?v=8"></script>
+<script src="static/js/create_campaign.js?v=10"></script>
+
+</body>
+
+</html>

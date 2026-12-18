@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="static/images/logo_WithoutText.png?v=2" sizes="32x32" type="image/png">
+<title>FOTA Login</title>
+<link rel="stylesheet" href="static/css/styles.css?v=6">
+
+</head>
+
+<body class="dashboardPage workspacePage loginPage">
+<header class="loginHeader">
+    <div class="dashboardBrand">
+        <img src="static/images/logo.png" alt="Bosch" class="dashboardBrandImage">
+        <span class="dashboardBrandDivider"></span>
+        <span><strong>OTA Platform</strong><small>Firmware operations</small></span>
+    </div>
+</header>
+<main class="loginMain">
+    <section class="loginPanel" aria-labelledby="loginTitle">
+        <h1 id="loginTitle">Sign in</h1>
+        <p class="loginDescription">Access firmware campaigns and connected vehicle operations.</p>
+        <form onsubmit="login(); return false;">
+            <label for="username">Username</label>
+            <input id="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" aria-describedby="error" required>
+            <label class="loginPasswordToggle" for="showPassword">
+                <input id="showPassword" type="checkbox" onchange="document.getElementById('password').type = this.checked ? 'text' : 'password'">
+                Show password
+            </label>
+            <button type="submit" class="primary loginSubmit">Sign in</button>
+            <p id="error" class="loginError" role="alert"></p>
+        </form>
+        <p class="loginAccessNote">Your firmware operations workspace</p>
+    </section>
+</main>
+<footer class="loginFooter">Bosch Engineering Demo <span>/</span> FOTA Platform 2.0</footer>
+
+<script>
+
+function login(){
+
+    let user =
+        document.getElementById(
+            "username"
+        ).value;
+
+    let pass =
+        document.getElementById(
+            "password"
+        ).value;
+
+    if(
+        user === "admin"
+        &&
+        pass === "admin"
+    ){
+        sessionStorage.setItem(
+            "fota_logged_in",
+            "true"
+        );
+
+        window.location =
+            "index.html";
+    }
+    else{
+
+        document.getElementById(
+            "error"
+        ).innerText =
+            "Invalid username or password";
+    }
+}
+
+</script>
+
+</body>
+
+</html>

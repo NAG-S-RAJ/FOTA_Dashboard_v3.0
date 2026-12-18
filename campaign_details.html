@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="static/images/logo_WithoutText.png?v=2" sizes="32x32" type="image/png">
+<title>Campaign Details</title>
+<link rel="stylesheet" href="static/css/styles.css?v=13">
+<link rel="stylesheet" href="static/css/campaign_details.css?v=2">
+</head>
+
+<body class="dashboardPage workspacePage campaignDetailsPage">
+
+<div id="platformHeader"></div>
+
+<div class="container">
+
+<nav class="detailBreadcrumb" aria-label="Breadcrumb">
+    <a href="CampaignHistory.html">Campaigns</a>
+    <span aria-hidden="true">&gt;</span>
+    <span id="breadcrumbCurrent">Campaign</span>
+</nav>
+
+<p id="detailLoadStatus" class="detailLoadStatus" role="status"></p>
+
+<section class="detailSummary" aria-labelledby="detailTitle">
+    <h1 id="detailTitle">Loading campaign...</h1>
+
+    <div class="detailSummaryGrid">
+        <div class="detailBlock">
+            <h2>Status</h2>
+            <div class="detailStatusRow">
+                <span id="detailStatusPill" class="detailPill">-</span>
+                <span id="detailSubStatus" class="detailSubStatus"></span>
+            </div>
+
+            <h2>Timeline</h2>
+            <div class="detailTimeline">
+                <div class="detailTimelineLabels">
+                    <div><span>Created</span><strong id="timelineCreated">-</strong></div>
+                    <div><span>Start</span><strong id="timelineStart">-</strong></div>
+                    <div><span>Last Update</span><strong id="timelineUpdated">-</strong></div>
+                    <div><span>End</span><strong id="timelineEnd">-</strong></div>
+                </div>
+                <div class="detailProgress" role="progressbar" aria-label="Deployment progress"
+                    aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div id="detailProgressFill" class="detailProgressFill"></div>
+                </div>
+                <span id="detailProgressLabel" class="detailMuted">0%</span>
+            </div>
+        </div>
+
+        <div class="detailBlock">
+            <h2>Campaign Info</h2>
+            <dl class="detailInfo">
+                <dt>Vehicle</dt><dd id="detailVin">-</dd>
+                <dt>Action</dt><dd id="detailAction">-</dd>
+                <dt>Vehicle Connection</dt><dd id="detailConnection">-</dd>
+            </dl>
+
+            <h2>Retries</h2>
+            <div class="detailRetryLabels">
+                <span>0</span>
+                <span id="retryCurrentLabel"></span>
+                <span id="retryMaxLabel"></span>
+            </div>
+            <div id="retryBar" class="detailRetryBar"></div>
+        </div>
+    </div>
+</section>
+
+<div class="detailToolbar">
+    <button id="executeButton" class="primary" hidden>Execute</button>
+    <button id="stopButton" class="stopBtn" disabled>Stop</button>
+    <button id="deleteButton" class="deleteBtn" disabled>Delete</button>
+</div>
+
+<div class="detailTabs" role="tablist" aria-label="Campaign sections">
+    <button role="tab" id="tab-details" aria-controls="panel-details" aria-selected="true">Campaign Details</button>
+    <button role="tab" id="tab-results" aria-controls="panel-results" aria-selected="false" tabindex="-1">Results</button>
+    <button role="tab" id="tab-breakdown" aria-controls="panel-breakdown" aria-selected="false" tabindex="-1">Status Breakdown</button>
+    <button role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" tabindex="-1">Status History</button>
+</div>
+
+<section class="detailPanel" role="tabpanel" id="panel-details" aria-labelledby="tab-details"></section>
+<section class="detailPanel" role="tabpanel" id="panel-results" aria-labelledby="tab-results" hidden></section>
+<section class="detailPanel" role="tabpanel" id="panel-breakdown" aria-labelledby="tab-breakdown" hidden></section>
+<section class="detailPanel" role="tabpanel" id="panel-history" aria-labelledby="tab-history" hidden></section>
+
+</div>
+
+<div class="footer">
+
+Bosch Engineering Demo • FOTA Platform 2.0
+
+</div>
+
+<script src="static/js/common.js?v=8"></script>
+<script src="static/js/campaign_details.js?v=3"></script>
+
+</body>
+
+</html>
