@@ -1,264 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="static/images/logo_WithoutText.png?v=2" sizes="32x32" type="image/png">
 <title>Registered TBMs</title>
 <link rel="stylesheet" href="static/css/styles.css?v=13">
-<link rel="stylesheet" href="static/css/registered_tbms.css?v=2">
-
+<link rel="stylesheet" href="static/css/registered_tbms.css?v=3">
 </head>
-
 <body class="dashboardPage workspacePage vehiclesPage">
+<div id="platformHeader"></div>
+<main class="container">
+    <header class="vehicleListHeader">
+        <h1>Registered Vehicles</h1>
+        <dl class="vehicleCounts">
+            <div><dt>Registered</dt><dd id="registeredCount">0</dd></div>
+            <div><dt>Connected</dt><dd id="onlineCount">0</dd></div>
+        </dl>
+    </header>
 
-<div class="header" id="platformHeader">
-
-    <div class="headerLeft">
-
-    <img
-        src="static/images/logo.png"
-        class="headerLogo"
-        alt="Bosch Logo">
-
-        <div>
-
-            <div class="logo">
-                OTA Platform
+    <div class="vehicleControls">
+        <form class="vehicleControl" onsubmit="event.preventDefault(); addTBM()">
+            <label for="vin">Register a vehicle</label>
+            <div class="vehicleControlRow">
+                <input id="vin" placeholder="Enter VIN" required>
+                <button class="primary" type="submit">Register</button>
             </div>
-
-            <div class="subtitle">
-                Firmware Over-The-Air Campaign Management
+        </form>
+        <div class="vehicleControl">
+            <label for="searchVIN">Find a vehicle</label>
+            <div class="vehicleControlRow">
+                <input id="searchVIN" type="search" placeholder="Search by VIN" oninput="filterTBMs()">
+                <button class="secondary" type="button" onclick="loadTBMs()">Refresh</button>
             </div>
-
         </div>
-
     </div>
-    <div style="display:flex;gap:10px;">
 
-    <div class="navMenu">
-
-    <button
-        class="navBtn active"
-        onclick="window.location='index.html'">
-
-        Dashboard
-
-    </button>
-
-    <button
-        class="navBtn"
-        onclick="window.location='registered_tbms.html'">
-
-        Registered Vehicles
-
-    </button>
-
-    <button
-        class="navBtn active"
-        onclick="window.location='createCampaign.html'">
-
-        Create Campaign
-
-    </button>
-
-    <button
-        class="navBtn active"
-        onclick="window.location='CampaignHistory.html'">
-
-        Campaign History
-
-    </button>
-
-    <button
-        class="logoutBtn"
-        onclick="logout()">
-
-        Logout
-
-    </button>
-
-</div>
-
-</div>
-</div>
-
-<!-- Title -->
-
-<div class="container">
-
-<div class="pageTitle">
-
-<h1>
-
-Registered Vehicles
-
-</h1>
-
-<p>
-
-Register and manage connected Vehicles.
-
-</p>
-
-</div>
-
-<!-- KPI -->
-
-<div class="kpiRow">
-
-<div class="kpi">
-
-<div
-class="kpiValue"
-id="registeredCount">
-
-0
-
-</div>
-
-<div class="kpiLabel">
-
-Registered Vehicles
-
-</div>
-
-</div>
-
-<div class="kpi">
-
-<div
-class="kpiValue"
-id="onlineCount">
-
-0
-
-</div>
-
-<div class="kpiLabel">
-
-Connected Vehicles
-
-</div>
-
-</div>
-
-</div>
-
-<!-- Register -->
-
-<div class="card">
-
-<h2>
-
-Register New Vehicle
-
-</h2>
-
-<div class="formGrid registerGrid">
-
-<div class="formGroup">
-
-<label for="vin">VIN</label>
-
-<input
-id="vin"
-placeholder="Enter VIN">
-
-</div>
-
-</div>
-
-<div class="buttonRow">
-
-<button
-class="primary"
-onclick="addTBM()">
-
-Register Vehicle
-
-</button>
-
-</div>
-
-</div>
-
-<!-- Toolbar -->
-
-<div class="toolbar">
-
-<input
-
-id="searchVIN"
-
-placeholder="Search VIN..."
-
-aria-label="Search vehicles by VIN"
-
-oninput="filterTBMs()">
-
-<button
-
-class="primary"
-
-onclick="loadTBMs()">
-
-Refresh
-
-</button>
-
-</div>
-
-<!-- Table -->
-
-<p id="vehicleLoadStatus" class="platformError" role="status"></p>
-
-<div class="table-container">
-
-<table id="tbmTable">
-
-<thead>
-
-<tr>
-
-<th>VIN</th>
-
-<th>Status</th>
-
-<th>Added On</th>
-
-<th>Action</th>
-
-</tr>
-
-</thead>
-
-<tbody id="tbmList">
-
-</tbody>
-
-</table>
-
-</div>
-
-<div id="vehiclePagination" class="listPagination" hidden>
-    <span id="vehicleVisibleCount" role="status"></span>
-    <button id="loadMoreVehicles" class="secondary" type="button" aria-controls="tbmTable">Load more</button>
-</div>
-
-</div>
-
-<div class="footer">
-
-Bosch Engineering Demo • FOTA Platform 2.0
-
-</div>
-
+    <p id="vehicleLoadStatus" class="platformError" role="status"></p>
+    <div class="table-container">
+        <table id="tbmTable">
+            <thead>
+                <tr>
+                    <th scope="col">VIN</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Registered</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="tbmList"></tbody>
+        </table>
+    </div>
+    <div id="vehiclePagination" class="listPagination" hidden>
+        <span id="vehicleVisibleCount" role="status"></span>
+        <button id="loadMoreVehicles" class="secondary" type="button" aria-controls="tbmTable">Load more</button>
+    </div>
+</main>
+<footer class="footer">Bosch Engineering Demo &bull; FOTA Platform 2.0</footer>
 <script src="static/js/common.js?v=11"></script>
 <script src="static/js/registered_tbms.js?v=6"></script>
-
 </body>
-
 </html>
