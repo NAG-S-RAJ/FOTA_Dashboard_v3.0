@@ -364,7 +364,7 @@ async function loadPackages() {
         select.disabled = !availablePackages.size;
         if (availablePackages.has(selected)) select.value = selected;
         status.textContent = availablePackages.size
-            ? "Folders from NAG-S-RAJ/Packages. Only the folder name is sent; no download or flashing."
+            ? ""
             : "No package folders found. Add folders containing a placeholder file to the repository, then refresh.";
     } catch (error) {
         console.error(error);
