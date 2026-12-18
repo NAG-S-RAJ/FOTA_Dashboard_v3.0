@@ -24,10 +24,10 @@ function renderPlatformHeader() {
     const inVehicles = currentPage === "vehicle_details.html";
     host.outerHTML = `<header class="dashboardHeader">
         <div class="dashboardHeaderInner">
-            <a class="dashboardBrand" href="index.html" aria-label="FOTA Platform 3.0 dashboard">
+            <a class="dashboardBrand" href="index.html" aria-label="OTA Platform dashboard">
                 <img src="static/images/logo.png" alt="Bosch" class="dashboardBrandImage">
                 <span class="dashboardBrandDivider"></span>
-                <span><strong>FOTA Platform 3.0</strong><small>Firmware operations</small></span>
+                <span><strong>OTA Platform</strong><small>Firmware operations</small></span>
             </a>
             <div class="dashboardUtilities">
                 <a class="platformHeaderAction" href="${isCreating ? "CampaignHistory.html" : "createCampaign.html"}">${isCreating ? "View campaigns" : "Create campaign"}</a>
