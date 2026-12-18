@@ -16,6 +16,7 @@ function renderPlatformHeader() {
         ["index.html", "Overview"],
         ["registered_tbms.html", "Vehicles"],
         ["CampaignHistory.html", "Campaigns"],
+        ["packages.html", "Packages"],
         ["sgw_traffic.html", "SGW Logs"]
     ];
     const isCreating = currentPage === "createCampaign.html";

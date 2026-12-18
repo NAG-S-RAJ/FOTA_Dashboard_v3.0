@@ -29,6 +29,7 @@ The v3 server setup and environment requirements are in
 | Overview (`index.html`) | Connected and pending vehicles, campaign counts and distribution, approval actions, live activity and log download. |
 | Vehicles (`registered_tbms.html`) | Vehicle counts and a responsive VIN list with connection status, search, registration, and right-aligned Details and Delete actions on each row. |
 | Vehicle details (`vehicle_details.html?vin=...`) | Live connection status and hardware/software manifest inventory, with a decoded text/hex switch. Open using the **Details** action in Vehicles. |
+| Packages (`packages.html`) | Browse the GitHub repository, inspect package files, and publish new folders containing `vsp.bin`, `dp.bin`, and `sig.bin`. |
 | Create campaign (`createCampaign.html`) | Select VIN, ECU (SGW, SPAAK, or BOTH), and one GitHub package folder; configure initiation, scheduling, retries, and description. No version or firmware inputs. |
 | Campaigns (`CampaignHistory.html`) | Filter and inspect campaign status, execute or stop eligible campaigns, and open details. |
 | Campaign details (`campaign_details.html`) | Selected package, SGW status/ERC/raw report, timing, retries, history and campaign actions; existing firmware campaigns retain their original details. |
@@ -54,13 +55,23 @@ an explicit no-inventory state until a manifest-enabled TBM connects.
 Deploy the updated server and TBM along with this dashboard; an old server or
 failed request is reported explicitly rather than displayed as empty inventory.
 
+## Package Repository
+
+Use **Packages** to browse the configured repository. Expand a folder to see
+its files, sizes, and which required binaries are missing or empty. To add
+a folder, select it with the folder picker; the three nonempty files must be
+at the top level and each at most 25 MiB. Select **Publish package**. An
+existing folder will not be overwritten. Publishing requires the updated server
+with a `GITHUB_TOKEN` that has Contents read/write access to the package
+repository; the token stays on the server. Publishing is separate from campaign
+creation and does not copy files to a TBM.
+
 ## Campaign Dispatch
 
 The package dropdown loads root-level folders from
 `https://github.com/NAG-S-RAJ/Packages` through the server's `GET /packages` API.
-The firmware-repository page, navigation entry, and its APIs have been removed.
-GitHub access remains server-side: reuse `GITHUB_TOKEN` on Render with read
-access to this repository. No token is stored in the dashboard.
+GitHub access remains server-side. The package picker only reads folder names;
+the Create Campaign page does not upload binaries.
 Files are excluded; Git-tracked placeholder files allow otherwise empty package
 folders to appear. Loading, empty, and error states are shown explicitly, with
 a refresh button. Creation sends one `package_name` and `target_ecu`, without
