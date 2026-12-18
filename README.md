@@ -37,10 +37,14 @@ The v3 server setup and environment requirements are in
 
 ## Vehicle Inventory
 
-Select **Details** on a vehicle's row to open its details page. The manifest
-inventory shows values beside their labels. It groups ECU ID, SGW serial number,
-and HW part number under hardware, and SGW SCOMO ID, unified SW part number,
-and raw proxi model year under software.
+Select **Details** on a vehicle's row to open its details page. An ECU
+microchip and circuit traces illustrate the vehicle control unit. On wider
+screens the diagram sits beside the hardware and software manifests, which are
+stacked vertically; on smaller screens the diagram and manifest cards
+rearrange for available width. Hardware includes the ECU ID, SGW serial number,
+and HW part number;
+software includes the SGW SCOMO ID, unified SW part number, and raw proxi
+model year. Long values wrap without being shortened.
 Switch between **Decoded text** (ANSI) and **Hex bytes** without duplicating rows.
 `*`/space padding is retained and control bytes in decoded text appear as
 `\xNN`. The proxi field is not guessed or converted to a calendar year.

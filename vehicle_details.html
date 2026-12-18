@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="static/images/logo_WithoutText.png?v=2" sizes="32x32" type="image/png">
-<title>Vehicle details</title>
+<title>Vehicle details | OTA Platform</title>
 <link rel="stylesheet" href="static/css/styles.css?v=14">
-<link rel="stylesheet" href="static/css/vehicle_details.css?v=3">
+<link rel="stylesheet" href="static/css/vehicle_details.css?v=7">
 </head>
 <body class="dashboardPage workspacePage vehicleDetailsPage">
 <div id="platformHeader"></div>
@@ -50,6 +50,107 @@
         </div>
         <p id="inventoryEmpty" hidden>No inventory received. It will appear here after a manifest-enabled TBM connects.</p>
         <div id="inventoryGroups" class="inventoryGroups" hidden>
+            <figure class="ecuSchematic" aria-label="ECU microchip with circuit connections">
+                <svg viewBox="0 0 420 220" aria-hidden="true" focusable="false">
+                    <defs>
+                        <pattern id="circuitGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                            <path d="M20 0H0v20" fill="none" stroke="#344542" stroke-width=".7"/>
+                        </pattern>
+                        <linearGradient id="chipFace" x1="0" y1="0" x2="1" y2="1">
+                            <stop stop-color="#35413e"/>
+                            <stop offset=".5" stop-color="#222b29"/>
+                            <stop offset="1" stop-color="#18211f"/>
+                        </linearGradient>
+                        <linearGradient id="chipEdge" x1="0" y1="0" x2="0" y2="1">
+                            <stop stop-color="#f0c77e"/>
+                            <stop offset=".45" stop-color="#cf9751"/>
+                            <stop offset="1" stop-color="#865d36"/>
+                        </linearGradient>
+                        <radialGradient id="circuitHalo">
+                            <stop stop-color="#dca653" stop-opacity=".19"/>
+                            <stop offset="1" stop-color="#dca653" stop-opacity="0"/>
+                        </radialGradient>
+                        <filter id="chipShadow" x="-40%" y="-40%" width="180%" height="180%">
+                            <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="shadow"/>
+                            <feOffset dy="3"/>
+                            <feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+                            <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                    </defs>
+                    <rect x="8" y="8" width="404" height="204" rx="12" fill="url(#circuitGrid)" opacity=".52"/>
+                    <ellipse cx="210" cy="110" rx="186" ry="104" fill="url(#circuitHalo)"/>
+                    <g fill="none" stroke="#c5904e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M136 79h-34L72 51H42"/>
+                        <path d="M136 91h-47L67 72H28"/>
+                        <path d="M136 103h-58L58 87H22"/>
+                        <path d="M136 115H83l-24 13H24"/>
+                        <path d="M136 127h-46l-24 20H34"/>
+                        <path d="M136 139h-32l-29 31H45"/>
+                        <path d="M284 79h34l30-28h30"/>
+                        <path d="M284 91h47l22-19h39"/>
+                        <path d="M284 103h58l19-16h37"/>
+                        <path d="M284 115h53l24 13h35"/>
+                        <path d="M284 127h46l24 20h40"/>
+                        <path d="M284 139h32l29 31h33"/>
+                        <path d="M157 57V37l-22-21H98"/>
+                        <path d="M174 57V32l-17-16"/>
+                        <path d="M191 57V27l-12-11"/>
+                        <path d="M208 57V16"/>
+                        <path d="M225 57V27l12-11"/>
+                        <path d="M242 57V32l17-16"/>
+                        <path d="M259 57V37l22-21h37"/>
+                        <path d="M157 163v18l-22 22H98"/>
+                        <path d="M174 163v25l-17 16"/>
+                        <path d="M191 163v30l-12 11"/>
+                        <path d="M208 163v41"/>
+                        <path d="M225 163v30l12 11"/>
+                        <path d="M242 163v25l17 16"/>
+                        <path d="M259 163v18l22 22h37"/>
+                    </g>
+                    <g fill="#d7a259" stroke="#171d1c" stroke-width="2">
+                        <circle cx="42" cy="51" r="3.5"/><circle cx="28" cy="72" r="3.5"/>
+                        <circle cx="22" cy="87" r="3.5"/><circle cx="24" cy="128" r="3.5"/>
+                        <circle cx="34" cy="147" r="3.5"/><circle cx="45" cy="170" r="3.5"/>
+                        <circle cx="376" cy="51" r="3.5"/><circle cx="389" cy="72" r="3.5"/>
+                        <circle cx="396" cy="87" r="3.5"/><circle cx="396" cy="128" r="3.5"/>
+                        <circle cx="394" cy="147" r="3.5"/><circle cx="384" cy="170" r="3.5"/>
+                        <circle cx="98" cy="16" r="3.5"/><circle cx="318" cy="16" r="3.5"/>
+                        <circle cx="98" cy="204" r="3.5"/><circle cx="318" cy="204" r="3.5"/>
+                    </g>
+                    <g fill="url(#chipEdge)" stroke="#f0c77e" stroke-width="1">
+                        <rect x="151" y="47" width="12" height="25" rx="2"/>
+                        <rect x="168" y="47" width="12" height="25" rx="2"/>
+                        <rect x="185" y="47" width="12" height="25" rx="2"/>
+                        <rect x="202" y="47" width="12" height="25" rx="2"/>
+                        <rect x="219" y="47" width="12" height="25" rx="2"/>
+                        <rect x="236" y="47" width="12" height="25" rx="2"/>
+                        <rect x="253" y="47" width="12" height="25" rx="2"/>
+                        <rect x="151" y="148" width="12" height="25" rx="2"/>
+                        <rect x="168" y="148" width="12" height="25" rx="2"/>
+                        <rect x="185" y="148" width="12" height="25" rx="2"/>
+                        <rect x="202" y="148" width="12" height="25" rx="2"/>
+                        <rect x="219" y="148" width="12" height="25" rx="2"/>
+                        <rect x="236" y="148" width="12" height="25" rx="2"/>
+                        <rect x="253" y="148" width="12" height="25" rx="2"/>
+                        <rect x="126" y="77" width="25" height="12" rx="2"/>
+                        <rect x="126" y="94" width="25" height="12" rx="2"/>
+                        <rect x="126" y="111" width="25" height="12" rx="2"/>
+                        <rect x="126" y="128" width="25" height="12" rx="2"/>
+                        <rect x="265" y="77" width="25" height="12" rx="2"/>
+                        <rect x="265" y="94" width="25" height="12" rx="2"/>
+                        <rect x="265" y="111" width="25" height="12" rx="2"/>
+                        <rect x="265" y="128" width="25" height="12" rx="2"/>
+                    </g>
+                    <rect x="140" y="62" width="136" height="96" rx="17" fill="#101615" opacity=".7" filter="url(#chipShadow)"/>
+                    <rect x="141" y="57" width="134" height="106" rx="18" fill="url(#chipEdge)" stroke="#f2d394" stroke-width="2"/>
+                    <rect x="150" y="66" width="116" height="88" rx="12" fill="url(#chipFace)" stroke="#9ba8a1" stroke-width="2"/>
+                    <path d="M165 80h14m-14 0v12m86-12h-14m14 0v12m-100 57h14m-14 0v-12m86 12h14m-14 0v-12"
+                          fill="none" stroke="#d8a85e" stroke-opacity=".8" stroke-width="1.5"/>
+                    <path d="M184 97h11l7-13 9 31 9-19 6 11h10"
+                          fill="none" stroke="#d9b36f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="208" cy="110" r="37" fill="none" stroke="#d9b36f" stroke-opacity=".16"/>
+                </svg>
+            </figure>
             <section class="manifestGroup" aria-labelledby="hardwareTitle">
                 <h3 id="hardwareTitle">Hardware manifest</h3>
                 <dl id="hardwareInventory" class="manifestValues"></dl>
@@ -62,7 +163,8 @@
         <p id="inventoryNote" hidden>Padding is preserved. Decoded text displays control bytes as <code>\xNN</code>. Proxi model year is shown as stored, not as a calendar year.</p>
     </section>
 </main>
-<script src="static/js/common.js?v=13"></script>
+<footer class="footer">Bosch Engineering Demo &bull; FOTA Platform 3.0</footer>
+<script src="static/js/common.js?v=14"></script>
 <script src="static/js/vehicle_details.js?v=5"></script>
 </body>
 </html>
