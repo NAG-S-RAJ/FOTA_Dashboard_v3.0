@@ -28,7 +28,7 @@ The v3 server setup and environment requirements are in
 | --- | --- |
 | Overview (`index.html`) | Connected and pending vehicles, campaign counts and distribution, approval actions, live activity and log download. |
 | Vehicles (`registered_tbms.html`) | Register VINs, view connected status and inventory, search and manage registered vehicles. |
-| Vehicle details (`vehicle_details.html?vin=...`) | Per-VIN overview and Inventory details, showing six decoded manifest values and their hex bytes. Open using the **Details** action in Vehicles. |
+| Vehicle details (`vehicle_details.html?vin=...`) | Live connection status and hardware/software manifest inventory, with a decoded text/hex switch. Open using the **Details** action in Vehicles. |
 | Create campaign (`createCampaign.html`) | Select VIN, ECU (SGW, SPAAK, or BOTH), and one GitHub package folder; configure initiation, scheduling, retries, and description. No version or firmware inputs. |
 | Campaigns (`CampaignHistory.html`) | Filter and inspect campaign status, execute or stop eligible campaigns, and open details. |
 | Campaign details (`campaign_details.html`) | Selected package, SGW status/ERC/raw report, timing, retries, history and campaign actions; existing firmware campaigns retain their original details. |
@@ -36,16 +36,19 @@ The v3 server setup and environment requirements are in
 
 ## Vehicle Inventory
 
-Select **Details** in a vehicle's row to open its details page. **Inventory details**
-shows ECU ID, SGW serial number, HW part number, SGW SCOMO ID, unified SW part
-number, and the raw proxi model-year field. ANSI text and hexadecimal bytes are
-shown side by side; `*`/space padding is retained and control bytes appear as
+Select **Details** in a vehicle's row to open its details page. The manifest
+inventory groups ECU ID, SGW serial number, and HW part number under hardware,
+and SGW SCOMO ID, unified SW part number, and raw proxi model year under software.
+Switch between **Decoded text** (ANSI) and **Hex bytes** without duplicating rows.
+`*`/space padding is retained and control bytes in decoded text appear as
 `\xNN`. The proxi field is not guessed or converted to a calendar year.
 
 The page reads `GET /registered_tbm/{vin}` from the configured server. Inventory
 is persisted by the updated v3 server after device authentication (and approval
-for a new VIN), so it remains visible offline. Use **Refresh details** after a
-vehicle reconnects with new manifests. Older/manual vehicle registrations show
+for a new VIN), so it remains visible offline. The page refreshes every 30
+seconds while visible, or immediately with **Refresh details**. A refresh
+failure keeps the last successful data and marks the connection as last known.
+Older/manual vehicle registrations show
 an explicit no-inventory state until a manifest-enabled TBM connects.
 Deploy the updated server and TBM along with this dashboard; an old server or
 failed request is reported explicitly rather than displayed as empty inventory.
