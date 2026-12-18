@@ -1,43 +1,38 @@
-.vehicleBreadcrumb { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--dash-muted); }
+.vehicleBreadcrumb { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 13px; color: var(--dash-muted); }
 .vehicleBreadcrumb a { color: var(--dash-accent); }
 .vehicleBreadcrumb a:hover { text-decoration: underline; }
 
-.vehicleHero {
-    background: linear-gradient(135deg, #202c2a, var(--dash-surface) 70%);
-    border: 1px solid var(--dash-line);
-    border-top: 2px solid var(--dash-accent);
-    border-radius: 8px;
-    padding: clamp(18px, 3vw, 32px);
-}
-.vehicleHeroHeading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
+.workspacePage.vehicleDetailsPage .vehicleHero { padding: 14px 16px; }
+.vehicleHeroHeading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
 .vehicleHeroHeading > div { min-width: 0; }
 .vehicleEyebrow { color: var(--dash-muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
 #vehicleVin {
-    margin-top: 8px;
+    margin-top: 4px;
     font: 600 clamp(21px, 3vw, 36px)/1.2 Consolas, monospace;
     overflow-wrap: anywhere;
 }
-.vehicleRefresh { text-align: right; }
-#vehicleLastChecked { margin-top: 7px; color: var(--dash-muted); font-size: 12px; }
+.vehicleRefresh { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+#vehicleLastChecked { color: var(--dash-muted); font-size: 12px; }
 .vehicleOverview:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px 36px;
-    margin-top: 20px;
-    padding-top: 16px;
+    gap: 6px 18px;
+    margin-top: 10px;
+    padding-top: 8px;
     border-top: 1px solid var(--dash-line);
 }
+.vehicleOverview > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; }
 .vehicleOverview dt { color: var(--dash-muted); font-size: 12px; }
-.vehicleOverview dd { margin-top: 7px; font-size: 14px; }
+.vehicleOverview dd { font-size: 13px; }
 .vehicleConnection {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 3px 9px;
+    gap: 4px;
+    padding: 3px 7px;
     border-radius: 99px;
     background: #352b29;
     color: #e5c0b2;
-    font-size: 12px;
+    font-size: 11px;
 }
 .vehicleConnection[data-connected="true"]:not([data-stale]) { background: #244e40; color: #b4f0dd; }
 .vehicleConnection[data-stale] { background: #303638; color: var(--dash-text); }
@@ -46,14 +41,14 @@
 #vehicleDetailStatus:not(:empty) { margin-top: 14px; }
 #vehicleDetailStatus.platformError { color: #f0b571; }
 
-.vehicleInventory { margin-top: 24px; }
-.inventoryHeading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+.vehicleInventory { margin-top: 16px; }
+.inventoryHeading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 8px; }
 .inventoryFormat {
     display: flex;
     align-items: center;
     gap: 12px;
     min-width: 0;
-    padding: 5px 10px 9px;
+    padding: 3px 8px 6px;
     border: 1px solid var(--dash-line);
     border-radius: 6px;
 }
@@ -61,17 +56,24 @@
 .inventoryFormat legend { padding: 0 4px; color: var(--dash-muted); font-size: 11px; }
 .vehicleDetailsPage .inventoryFormat label { display: inline-flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; }
 .vehicleDetailsPage .inventoryFormat input { width: auto; min-height: 0; padding: 0; accent-color: var(--dash-accent); cursor: pointer; }
-.inventoryGroups:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.inventoryGroups:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 10px; }
 .manifestGroup, #inventoryEmpty { min-width: 0; border: 1px solid var(--dash-line); border-radius: 8px; background: var(--dash-surface); }
-.manifestGroup h3 { padding: 16px; color: var(--dash-accent); }
-.manifestValues > div { padding: 12px 16px; border-top: 1px solid var(--dash-line); }
-.manifestValues dt { margin-bottom: 6px; color: var(--dash-muted); font-size: 12px; }
-.manifestValues code { font: 14px/1.5 Consolas, monospace; white-space: break-spaces; overflow-wrap: anywhere; }
-#inventoryEmpty { padding: 16px; }
+.manifestGroup h3 { padding: 9px 12px; color: var(--dash-accent); }
+.manifestValues > div {
+    display: grid;
+    grid-template-columns: min(42%, 8.75rem) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 12px;
+    border-top: 1px solid var(--dash-line);
+}
+.manifestValues dt { color: var(--dash-muted); font-size: 12px; }
+.manifestValues dd { font-size: 13px; }
+.manifestValues code { font: 13px/1.4 Consolas, monospace; white-space: break-spaces; overflow-wrap: anywhere; }
+#inventoryEmpty { padding: 10px 12px; }
 #inventoryNote, #inventoryEmpty { color: var(--dash-muted); font-size: 13px; line-height: 1.5; }
 #inventoryNote { margin-top: 12px; }
 
-@media (max-width: 640px) {
+@media (max-width: 760px) {
     .inventoryGroups:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
-    .vehicleRefresh { text-align: left; }
 }

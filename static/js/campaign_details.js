@@ -70,7 +70,7 @@ function definitionRows(rows) {
 
 function renderSummary(campaign, state) {
     const category = campaign.status === "waiting_vehicle" ? "PENDING" : CATEGORY_LABELS[state];
-    document.title = `Campaign ${campaign.campaign_id}`;
+    document.title = `Campaign ${campaign.campaign_id} | FOTA Platform 3.0`;
     document.getElementById("breadcrumbCurrent").textContent = campaign.campaign_id;
     document.getElementById("detailTitle").textContent = campaign.campaign_name || campaign.campaign_id;
 

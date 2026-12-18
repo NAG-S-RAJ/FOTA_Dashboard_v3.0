@@ -4,59 +4,75 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="static/images/logo_WithoutText.png?v=2" sizes="32x32" type="image/png">
-<title>Registered TBMs</title>
-<link rel="stylesheet" href="static/css/styles.css?v=13">
-<link rel="stylesheet" href="static/css/registered_tbms.css?v=4">
+<title>Registered Vehicles | FOTA Platform 3.0</title>
+<link rel="stylesheet" href="static/css/styles.css?v=14">
+<link rel="stylesheet" href="static/css/registered_tbms.css?v=13">
 </head>
 <body class="dashboardPage workspacePage vehiclesPage">
 <div id="platformHeader"></div>
-<main class="container">
-    <header class="vehicleListHeader">
-        <h1>Registered Vehicles</h1>
+<main class="container vehicleRegistry">
+    <header class="vehicleHero">
+        <div>
+            <p class="vehicleEyebrow">Vehicle registry</p>
+            <h1>Registered Vehicles</h1>
+            <p class="vehicleIntro">Manage VIN registrations and see which vehicles are connected.</p>
+        </div>
         <dl class="vehicleCounts">
-            <div><dt>Registered</dt><dd id="registeredCount">0</dd></div>
-            <div><dt>Connected</dt><dd id="onlineCount">0</dd></div>
+            <div><dt>Registered</dt><dd id="registeredCount">&mdash;</dd></div>
+            <div class="vehicleConnectedCount"><dt>Connected</dt><dd id="onlineCount">&mdash;</dd></div>
         </dl>
     </header>
 
-    <div class="vehicleControls">
-        <form class="vehicleControl" onsubmit="event.preventDefault(); addTBM()">
-            <label for="vin">Register a vehicle</label>
-            <div class="vehicleControlRow">
-                <input id="vin" placeholder="Enter VIN" required>
-                <button class="primary" type="submit">Register</button>
+    <div class="vehicleTools">
+        <section class="vehicleRegistration" aria-labelledby="vehicleRegistrationTitle">
+            <div>
+                <h2 id="vehicleRegistrationTitle">Register a vehicle</h2>
+                <p>Add a VIN to the directory.</p>
             </div>
-        </form>
-        <div class="vehicleControl">
-            <label for="searchVIN">Find a vehicle</label>
-            <div class="vehicleControlRow">
-                <input id="searchVIN" type="search" placeholder="Search by VIN" oninput="filterTBMs()">
+            <form onsubmit="event.preventDefault(); addTBM()">
+                <label for="vin" class="vehicleSrOnly">Vehicle VIN</label>
+                <div class="vehicleControlRow">
+                    <input id="vin" placeholder="Enter VIN" spellcheck="false" required>
+                    <button class="primary" type="submit">Register</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="vehicleSearchPanel" aria-labelledby="vehicleSearchTitle">
+            <div>
+                <h2 id="vehicleSearchTitle">Find a vehicle</h2>
+                <p>Search the directory by VIN.</p>
+            </div>
+            <div class="vehicleControlRow vehicleSearch" role="search" aria-label="Vehicle directory">
+                <label for="searchVIN" class="vehicleSrOnly">Search by VIN</label>
+                <div class="vehicleSearchField">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                        <path d="m16 16 4.5 4.5"></path>
+                    </svg>
+                    <input id="searchVIN" type="search" placeholder="Search by VIN" spellcheck="false" oninput="renderVehicles()">
+                </div>
                 <button class="secondary" type="button" onclick="loadTBMs()">Refresh</button>
             </div>
-        </div>
+        </section>
     </div>
 
-    <p id="vehicleLoadStatus" class="platformError" role="status"></p>
-    <div class="table-container">
-        <table id="tbmTable">
-            <thead>
-                <tr>
-                    <th scope="col">VIN</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Registered</th>
-                    <th scope="col">Actions</th>
-                </tr>
-            </thead>
-            <tbody id="tbmList"></tbody>
-        </table>
-    </div>
-    <div id="vehiclePagination" class="listPagination" hidden>
-        <span id="vehicleVisibleCount" role="status"></span>
-        <button id="loadMoreVehicles" class="secondary" type="button" aria-controls="tbmTable">Load more</button>
-    </div>
+    <section class="vehicleDirectory" aria-labelledby="vehicleDirectoryTitle">
+        <div class="vehicleDirectoryHead">
+            <h2 id="vehicleDirectoryTitle">Vehicle directory</h2>
+        </div>
+
+        <p id="vehicleLoadStatus" class="platformError" role="status"></p>
+        <p id="vehicleDirectoryState" class="vehicleDirectoryState" role="status">Loading vehicles...</p>
+        <ul id="tbmList" class="vehicleList" role="list" aria-labelledby="vehicleDirectoryTitle" hidden></ul>
+        <div id="vehiclePagination" class="listPagination" hidden>
+            <span id="vehicleVisibleCount" role="status"></span>
+            <button id="loadMoreVehicles" class="secondary" type="button" aria-controls="tbmList">Load more</button>
+        </div>
+    </section>
 </main>
-<footer class="footer">Bosch Engineering Demo &bull; FOTA Platform 2.0</footer>
-<script src="static/js/common.js?v=11"></script>
-<script src="static/js/registered_tbms.js?v=6"></script>
+<footer class="footer">Bosch Engineering Demo &bull; FOTA Platform 3.0</footer>
+<script src="static/js/common.js?v=12"></script>
+<script src="static/js/registered_tbms.js?v=8"></script>
 </body>
 </html>

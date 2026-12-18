@@ -145,7 +145,7 @@ document.addEventListener("visibilitychange", () => {
 });
 
 if (vehicleVin) {
-    document.title = `Vehicle ${vehicleVin}`;
+    document.title = `Vehicle ${vehicleVin} | FOTA Platform 3.0`;
     document.getElementById("vehicleVin").textContent = vehicleVin;
     loadVehicleDetails();
 } else {

@@ -1,12 +1,14 @@
 const SERVER = "https://fota-server-v3-0.onrender.com";
 
-let tbms = [];
+let tbms = null;
 let onlineTBMs = [];
 const VEHICLE_PAGE_SIZE = 5;
 let visibleVehicleCount = VEHICLE_PAGE_SIZE;
 let vehicleSearch = "";
+let renderedCards = "";
 
 async function loadTBMs() {
+    const loadStatus = document.getElementById("vehicleLoadStatus");
 
     try {
 
@@ -20,7 +22,7 @@ async function loadTBMs() {
 
         if (!tbmResponse.ok) throw new Error("Unable to load registered vehicles");
 
-        tbms =
+        const registered =
             await tbmResponse.json();
 
         const onlineResponse =
@@ -36,46 +38,68 @@ async function loadTBMs() {
         const online =
             await onlineResponse.json();
 
+        if (!Array.isArray(registered) || !Array.isArray(online?.online_tbms)) {
+            throw new Error("Unexpected vehicle list response");
+        }
+
+        tbms = registered;
         onlineTBMs =
             online.online_tbms;
 
-        renderTable();
-        document.getElementById("vehicleLoadStatus").textContent = "";
+        renderVehicles();
+        if (loadStatus.textContent) loadStatus.textContent = "";
 
     }
     catch(e){
 
         console.error(e);
-        document.getElementById("vehicleLoadStatus").textContent = "Unable to load vehicles. Refresh to retry.";
+        const message = tbms ?
+            "Unable to refresh vehicles. Showing the last loaded data." : "Unable to load vehicles. Refresh to retry.";
+        if (loadStatus.textContent !== message) loadStatus.textContent = message;
+        if (!tbms) document.getElementById("vehicleDirectoryState").hidden = true;
 
     }
 
 }
 
-function renderTable(){
+function renderVehicles(){
+    if (!tbms) return;
     const search = document.getElementById("searchVIN").value.trim().toLowerCase();
     if (search !== vehicleSearch) {
         visibleVehicleCount = VEHICLE_PAGE_SIZE;
         vehicleSearch = search;
     }
     const filtered = tbms.filter(tbm => tbm.vin.toLowerCase().includes(search));
-    document.getElementById("tbmList").innerHTML = filtered.length ? filtered.slice(0, visibleVehicleCount).map(tbm => {
+    const cards = filtered.slice(0, visibleVehicleCount).map(tbm => {
         const online = onlineTBMs.includes(tbm.vin);
         const vin = escapePlatformText(tbm.vin);
         const added = new Date(tbm.added_on);
         const addedLabel = tbm.added_on && Number.isFinite(added.getTime()) ?
             `<time datetime="${added.toISOString()}">${escapePlatformText(added.toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }))}
                 <small>${escapePlatformText(added.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", timeZoneName: "short" }))}</small></time>` : "Unavailable";
-        return `<tr>
-            <td data-label="VIN"><strong class="vehicleVin">${vin}</strong></td>
-            <td data-label="Status"><span class="${online ? "status-online" : "status-offline"}">${online ? "Connected" : "Offline"}</span></td>
-            <td data-label="Registered" class="vehicleCreated">${addedLabel}</td>
-            <td data-label="Actions"><div class="vehicleActions">
-                <a class="secondary vehicleDetailsLink" href="vehicle_details.html?vin=${encodeURIComponent(tbm.vin)}" aria-label="Details for vehicle ${vin}">Details</a>
-                <button class="deleteBtn" data-delete-vin="${vin}" aria-label="Delete vehicle ${vin}">Delete</button>
-            </div></td>
-        </tr>`;
-    }).join("") : `<tr><td colspan="4" class="platformEmpty">${search ? "No matching vehicles" : "No registered vehicles"}</td></tr>`;
+        return `<li class="vehicleCard${online ? " vehicleCardConnected" : ""}">
+            <div class="vehicleCardIdentity">
+                <span class="vehicleCardLabel">Vehicle VIN</span>
+                <h3 class="vehicleVin">${vin}</h3>
+            </div>
+            <span class="vehicleStatus ${online ? "status-online" : "status-offline"}">${online ? "Connected" : "Offline"}</span>
+            <dl class="vehicleCardDate"><dt>Registered</dt><dd>${addedLabel}</dd></dl>
+            <div class="vehicleActions">
+                <a class="secondary vehicleDetailsLink" href="vehicle_details.html?vin=${encodeURIComponent(tbm.vin)}" aria-label="Details for vehicle ${vin}">Details <span aria-hidden="true">&rarr;</span></a>
+                <button class="deleteBtn" type="button" data-delete-vin="${vin}" aria-label="Delete vehicle ${vin}">Delete</button>
+            </div>
+        </li>`;
+    }).join("");
+    const list = document.getElementById("tbmList");
+    if (cards !== renderedCards) {
+        list.innerHTML = cards;
+        renderedCards = cards;
+    }
+    list.hidden = !filtered.length;
+    const state = document.getElementById("vehicleDirectoryState");
+    const stateLabel = search ? "No matching vehicles" : "No registered vehicles";
+    if (!filtered.length && state.textContent !== stateLabel) state.textContent = stateLabel;
+    state.hidden = filtered.length > 0;
     document.getElementById("registeredCount").textContent = tbms.length;
     document.getElementById("onlineCount").textContent = onlineTBMs.length;
     const shownCount = Math.min(visibleVehicleCount, filtered.length);
@@ -88,7 +112,7 @@ function renderTable(){
 
 document.getElementById("loadMoreVehicles").addEventListener("click", () => {
     visibleVehicleCount += VEHICLE_PAGE_SIZE;
-    renderTable();
+    renderVehicles();
 });
 
 document.getElementById("tbmList").addEventListener("click", event => {
@@ -177,12 +201,6 @@ async function deleteTBM(vin){
     );
 
     loadTBMs();
-
-}
-
-function filterTBMs(){
-
-    renderTable();
 
 }
 

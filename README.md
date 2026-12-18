@@ -1,4 +1,4 @@
-# FOTA Dashboard v3
+# FOTA Platform 3.0 Dashboard
 
 The dashboard is a static HTML, CSS and JavaScript client for the v3 FOTA
 server. It has no frontend build step or package installation.
@@ -27,7 +27,7 @@ The v3 server setup and environment requirements are in
 | Page | Current features |
 | --- | --- |
 | Overview (`index.html`) | Connected and pending vehicles, campaign counts and distribution, approval actions, live activity and log download. |
-| Vehicles (`registered_tbms.html`) | Register VINs, view connected status and inventory, search and manage registered vehicles. |
+| Vehicles (`registered_tbms.html`) | Vehicle counts and a responsive VIN list with connection status, search, registration, and right-aligned Details and Delete actions on each row. |
 | Vehicle details (`vehicle_details.html?vin=...`) | Live connection status and hardware/software manifest inventory, with a decoded text/hex switch. Open using the **Details** action in Vehicles. |
 | Create campaign (`createCampaign.html`) | Select VIN, ECU (SGW, SPAAK, or BOTH), and one GitHub package folder; configure initiation, scheduling, retries, and description. No version or firmware inputs. |
 | Campaigns (`CampaignHistory.html`) | Filter and inspect campaign status, execute or stop eligible campaigns, and open details. |
@@ -36,9 +36,10 @@ The v3 server setup and environment requirements are in
 
 ## Vehicle Inventory
 
-Select **Details** in a vehicle's row to open its details page. The manifest
-inventory groups ECU ID, SGW serial number, and HW part number under hardware,
-and SGW SCOMO ID, unified SW part number, and raw proxi model year under software.
+Select **Details** on a vehicle's row to open its details page. The manifest
+inventory shows values beside their labels. It groups ECU ID, SGW serial number,
+and HW part number under hardware, and SGW SCOMO ID, unified SW part number,
+and raw proxi model year under software.
 Switch between **Decoded text** (ANSI) and **Hex bytes** without duplicating rows.
 `*`/space padding is retained and control bytes in decoded text appear as
 `\xNN`. The proxi field is not guessed or converted to a calendar year.

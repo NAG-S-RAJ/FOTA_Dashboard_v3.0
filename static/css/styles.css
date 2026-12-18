@@ -978,3 +978,171 @@ button:hover{
     background:#b91c1c;
 
 }
+
+.dashboardMain .dashboardHeading,
+.dashboardPage.workspacePage .pageTitle,
+.dashboardPage.workspacePage .trafficHeading,
+.dashboardPage.workspacePage .vehicleHero,
+.dashboardPage.workspacePage .detailSummary {
+    border: 1px solid #34564f;
+    border-top: 2px solid var(--dash-accent);
+    border-radius: 10px;
+    background:
+        radial-gradient(ellipse at 100% 0, rgb(120 219 197 / 15%), transparent 58%),
+        #172321;
+    padding: clamp(18px, 3vw, 32px);
+}
+.dashboardMain .dashboardHeading {
+    margin-bottom: 16px;
+}
+.dashboardMain .dashboardHeading h1,
+.dashboardPage.workspacePage .pageTitle h1,
+.dashboardPage.workspacePage .trafficHeading h1,
+.dashboardPage.workspacePage .vehicleHero h1,
+.dashboardPage.workspacePage .detailSummary h1 {
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 600;
+    line-height: 1.15;
+}
+.dashboardPage.workspacePage .pageTitle p,
+.dashboardPage.workspacePage .trafficEyebrow,
+.dashboardPage.workspacePage .vehicleEyebrow {
+    color: var(--dash-accent);
+}
+.dashboardMain .dashboardMetrics,
+.dashboardMain .dashboardOverviewGrid > .campaignOverview,
+.dashboardMain .dashboardVehiclesGrid,
+.dashboardMain .dashboardActivity,
+.dashboardPage.workspacePage.loginPage .loginPanel,
+.dashboardPage.workspacePage.createPage .campaignForm,
+.dashboardPage.workspacePage.campaignsPage .campaignOverview,
+.dashboardPage.workspacePage.campaignsPage .campaignListSection,
+.dashboardPage.workspacePage.campaignDetailsPage .detailPanel,
+.dashboardPage.workspacePage.trafficPage .trafficControls,
+.dashboardPage.workspacePage.trafficPage .trafficPackets,
+.dashboardPage.workspacePage.trafficPage .trafficDetails {
+    background: var(--dash-surface);
+    border: 1px solid var(--dash-line);
+    border-radius: 8px;
+}
+.dashboardMain .dashboardMetrics {
+    padding: 18px 20px;
+}
+.dashboardMain .dashboardOverviewGrid {
+    gap: 14px;
+    padding: 16px 0;
+    border: 0;
+}
+.dashboardMain .dashboardOverviewGrid > .campaignOverview {
+    padding: 20px;
+    margin: 0;
+    border-left: 2px solid #4b826f;
+}
+.dashboardMain .dashboardVehiclesGrid {
+    align-content: start;
+    gap: 18px;
+    padding: 18px;
+    border-left: 1px solid var(--dash-line);
+}
+.dashboardMain .dashboardVehiclesPanel + .dashboardVehiclesPanel {
+    padding-top: 16px;
+    border-top: 1px solid var(--dash-line);
+}
+.dashboardMain .dashboardActivity {
+    padding: 18px;
+}
+.dashboardPage.workspacePage.loginPage .loginPanel {
+    border-top: 2px solid var(--dash-accent);
+    border-radius: 10px;
+    background:
+        radial-gradient(ellipse at 100% 0, rgb(120 219 197 / 12%), transparent 58%),
+        var(--dash-surface);
+}
+.dashboardPage.workspacePage.createPage .campaignForm {
+    padding: 22px;
+    border-top: 2px solid var(--dash-accent);
+}
+.dashboardPage.workspacePage.campaignsPage .campaignOverview {
+    padding: 20px;
+    margin-bottom: 16px;
+    border-left: 2px solid #4b826f;
+}
+.dashboardPage.workspacePage.campaignsPage .campaignListSection {
+    padding: 20px;
+}
+.dashboardPage.workspacePage.campaignsPage .campaignTable th {
+    color: var(--dash-muted);
+    border-color: var(--dash-line);
+}
+.dashboardPage.workspacePage.campaignsPage .campaignTable td {
+    border-color: var(--dash-line);
+}
+.dashboardPage.workspacePage.campaignsPage .campaignTable .campaignRow,
+.dashboardPage.workspacePage.campaignsPage .campaignTable .campaignRow:nth-child(even) {
+    background: #171d1e;
+}
+.dashboardPage.workspacePage.campaignsPage .campaignTable .campaignRow:hover {
+    background: #202827;
+}
+.dashboardPage.workspacePage.campaignsPage .campaignTable .campaignActionCell {
+    border-color: var(--dash-line);
+}
+.dashboardPage.workspacePage.campaignDetailsPage .detailTabs [role="tab"][aria-selected="true"] {
+    border-radius: 6px 6px 0 0;
+}
+.dashboardPage.workspacePage.campaignDetailsPage .detailPanel {
+    border-top: 1px solid var(--dash-line);
+}
+.dashboardPage.workspacePage.trafficPage .trafficControls {
+    flex-wrap: wrap;
+    padding: 16px;
+}
+.dashboardPage.workspacePage.trafficPage .trafficPackets,
+.dashboardPage.workspacePage.trafficPage .trafficDetails {
+    padding: 18px;
+}
+.dashboardPage.workspacePage.trafficPage .trafficPackets {
+    margin-top: 16px;
+}
+.dashboardPage.workspacePage.trafficPage .trafficDetails {
+    margin-top: 14px;
+}
+.dashboardPage.workspacePage.trafficPage .trafficTableScroll,
+.dashboardPage.workspacePage.trafficPage .trafficDetailsBody {
+    border-color: var(--dash-line);
+    border-radius: 6px;
+}
+@media (max-width: 760px) {
+    .dashboardMain .dashboardVehiclesGrid {
+        padding: 16px;
+        border-top: 1px solid var(--dash-line);
+        border-left: 1px solid var(--dash-line);
+    }
+}
+@media (max-width: 640px) {
+    .dashboardMain .dashboardHeading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .dashboardMain .dashboardHeadingActions {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .dashboardMain .dashboardMetrics {
+        padding: 16px;
+        border-radius: 8px;
+    }
+    .dashboardMain .dashboardMetric:nth-child(3) {
+        padding-left: 16px;
+    }
+    .dashboardPage.workspacePage.createPage .campaignForm,
+    .dashboardPage.workspacePage.campaignsPage .campaignListSection {
+        padding: 16px;
+    }
+    .dashboardPage.workspacePage.trafficPage .trafficPackets,
+    .dashboardPage.workspacePage.trafficPage .trafficDetails {
+        padding: 14px;
+    }
+}
