@@ -128,8 +128,7 @@ async function loadCampaigns() {
             const progress = state === "executed" ? 100 : progressMatch ?
                 Math.min(100, Math.max(0, Number(progressMatch[1]))) : 0;
             const createdLabel = campaignCreatedLabel(c);
-            const stateLabel = c.package_name && c.status === "completed" ? "Package received" :
-                CAMPAIGN_STATES.find(item => item.key === state).label;
+            const stateLabel = CAMPAIGN_STATES.find(item => item.key === state).label;
             const errorCode = escapeCampaignText(c.error_code || (state === "failed" ? ({
                 checksum_failed: "CHECKSUM_FAILED",
                 send_failed: "SEND_FAILED",
@@ -153,9 +152,9 @@ async function loadCampaigns() {
                     </td>
                     <td data-label="Vehicle"><span class="campaignVin">${c.vin}</span></td>
                     <td data-label="Package / Firmware" class="campaignFirmware">${c.package_name ? `
-                        <span>${c.package_name}</span><small>${c.target_ecu} - receipt only</small>` : `
-                        <span>${c.target_ecu !== "SPAAK" && c.sgw_target_version ? `SGW ${c.sgw_target_version}` : "-"}</span>
-                        <small>${c.target_ecu !== "SGW" && c.spaak_target_version ? `SPAAK ${c.spaak_target_version}` : "-"}</small>`}
+                        <span>${c.package_name}</span><small>${c.target_ecu}</small>` : `
+                        <span>${c.sgw_firmware || c.spaak_firmware || "-"}</span>
+                        <small>${c.target_ecu}</small>`}
                     </td>
                     <td data-label="Created" class="campaignCreated">${createdLabel}</td>
                     <td data-label="Deployment" class="campaignDeployment">

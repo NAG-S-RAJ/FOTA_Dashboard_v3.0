@@ -19,8 +19,6 @@ function renderVehicleDetails(vehicle) {
     document.getElementById("vehicleVin").textContent = vehicle.vin;
     document.getElementById("overviewVin").textContent = vehicle.vin;
     document.getElementById("overviewConnection").textContent = vehicle.vehicle_connected ? "Connected" : "Offline";
-    document.getElementById("overviewSgw").textContent = vehicle.sgw_version || "-";
-    document.getElementById("overviewSpaak").textContent = vehicle.spaak_version || "-";
     const registered = vehicle.added_on ? new Date(vehicle.added_on) : null;
     document.getElementById("overviewRegistered").textContent =
         registered && Number.isFinite(registered.getTime()) ? registered.toLocaleString() : "Unavailable";

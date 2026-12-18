@@ -67,14 +67,15 @@ function renderTable(){
             `<time datetime="${added.toISOString()}">${escapePlatformText(added.toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }))}
                 <small>${escapePlatformText(added.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", timeZoneName: "short" }))}</small></time>` : "Unavailable";
         return `<tr>
-            <td data-label="VIN"><a href="vehicle_details.html?vin=${encodeURIComponent(tbm.vin)}">${vin}</a></td>
+            <td data-label="VIN"><strong class="vehicleVin">${vin}</strong></td>
             <td data-label="Status"><span class="${online ? "status-online" : "status-offline"}">${online ? "Connected" : "Offline"}</span></td>
-            <td data-label="SGW version">${escapePlatformText(tbm.sgw_version)}</td>
-            <td data-label="SPAAK version">${escapePlatformText(tbm.spaak_version)}</td>
             <td data-label="Registered" class="vehicleCreated">${addedLabel}</td>
-            <td data-label="Actions"><button class="deleteBtn" data-delete-vin="${vin}" aria-label="Delete vehicle ${vin}">Delete</button></td>
+            <td data-label="Actions"><div class="vehicleActions">
+                <a class="secondary vehicleDetailsLink" href="vehicle_details.html?vin=${encodeURIComponent(tbm.vin)}" aria-label="Details for vehicle ${vin}">Details</a>
+                <button class="deleteBtn" data-delete-vin="${vin}" aria-label="Delete vehicle ${vin}">Delete</button>
+            </div></td>
         </tr>`;
-    }).join("") : `<tr><td colspan="6" class="platformEmpty">${search ? "No matching vehicles" : "No registered vehicles"}</td></tr>`;
+    }).join("") : `<tr><td colspan="4" class="platformEmpty">${search ? "No matching vehicles" : "No registered vehicles"}</td></tr>`;
     document.getElementById("registeredCount").textContent = tbms.length;
     document.getElementById("onlineCount").textContent = onlineTBMs.length;
     const shownCount = Math.min(visibleVehicleCount, filtered.length);
@@ -105,47 +106,9 @@ async function addTBM(){
         .value
         .trim();
 
-    let sgw =
-        document
-        .getElementById(
-            "sgwVersion"
-        )
-        .value
-        .trim();
-    
-    let spaak =
-        document
-        .getElementById(
-            "spaakVersion"
-        )
-        .value
-        .trim();
-    
-    if (sgw && !sgw.includes(".")) {
-        sgw = Number(sgw).toFixed(1);
-    }
-    
-    if (spaak && !spaak.includes(".")) {
-        spaak = Number(spaak).toFixed(1);
-    }
-
     if(!vin){
 
         alert("Enter VIN");
-
-        return;
-    }
-
-    if(!sgw){
-
-        alert("Enter SGW Version");
-
-        return;
-    }
-
-    if(!spaak){
-
-        alert("Enter SPAAK Version");
 
         return;
     }
@@ -156,16 +119,6 @@ async function addTBM(){
     params.append(
         "vin",
         vin
-    );
-
-    params.append(
-        "sgw_version",
-        sgw
-    );
-
-    params.append(
-        "spaak_version",
-        spaak
     );
 
     const response =

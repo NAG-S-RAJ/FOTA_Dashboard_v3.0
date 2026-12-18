@@ -58,8 +58,8 @@ function escapePlatformText(value) {
 function getPendingCampaigns() {
     const stored = JSON.parse(localStorage.getItem(PENDING_CAMPAIGNS_KEY) || "[]");
     const migrated = stored.map(campaign => {
-        const result = { ...campaign };
-        ["target_version", "firmware"].forEach(field => {
+        const result = Object.fromEntries(Object.entries(campaign).filter(([key]) => !key.endsWith("_version")));
+        ["firmware"].forEach(field => {
             const previous = "bcm_" + field;
             const current = "spaak_" + field;
             if (previous in result) {
@@ -87,7 +87,7 @@ async function createServerCampaign(server, campaign) {
     const params = new URLSearchParams({ execute: "false" });
     const fields = campaign.package_name
         ? ["campaign_id", "vin", "campaign_name", "target_ecu", "package_name"]
-        : ["campaign_id", "vin", "campaign_name", "sgw_target_version", "spaak_target_version",
+        : ["campaign_id", "vin", "campaign_name",
             "sgw_firmware", "spaak_firmware"];
     fields.forEach(key => params.set(key, campaign[key] || ""));
     params.set("max_retries", String(campaign.max_retries || 0));

@@ -176,43 +176,50 @@
 #tbmTable th:nth-child(1),
 #tbmTable td:nth-child(1){
 
-    width:16%;
+    width:36%;
 
 }
 
 #tbmTable th:nth-child(2),
 #tbmTable td:nth-child(2){
 
-    width:14%;
+    width:18%;
 
 }
 
 #tbmTable th:nth-child(3),
 #tbmTable td:nth-child(3){
 
-    width:16%;
+    width:21%;
 
 }
 
 #tbmTable th:nth-child(4),
 #tbmTable td:nth-child(4){
 
-    width:16%;
+    width:25%;
 
 }
 
-#tbmTable th:nth-child(5),
-#tbmTable td:nth-child(5){
-
-    width:22%;
-
+.vehicleVin {
+    font-size: 1.125rem;
 }
 
-#tbmTable th:nth-child(6),
-#tbmTable td:nth-child(6){
+.vehicleActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 
-    width:16%;
-
+.vehicleDetailsLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    box-sizing: border-box;
+    padding: 0 15px;
+    border-radius: 4px;
+    font-size: 12px;
+    text-decoration: none;
 }
 
 /* ===========================

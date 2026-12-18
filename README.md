@@ -27,16 +27,16 @@ The v3 server setup and environment requirements are in
 | Page | Current features |
 | --- | --- |
 | Overview (`index.html`) | Connected and pending vehicles, campaign counts and distribution, approval actions, live activity and log download. |
-| Vehicles (`registered_tbms.html`) | Register vehicles, view connected status and versions, search and manage registered vehicles. |
-| Vehicle details (`vehicle_details.html?vin=...`) | Per-VIN overview and Inventory details, showing six decoded manifest values and their hex bytes. Open by selecting a VIN in Vehicles. |
+| Vehicles (`registered_tbms.html`) | Register VINs, view connected status and inventory, search and manage registered vehicles. |
+| Vehicle details (`vehicle_details.html?vin=...`) | Per-VIN overview and Inventory details, showing six decoded manifest values and their hex bytes. Open using the **Details** action in Vehicles. |
 | Create campaign (`createCampaign.html`) | Select VIN, ECU (SGW, SPAAK, or BOTH), and one GitHub package folder; configure initiation, scheduling, retries, and description. No version or firmware inputs. |
 | Campaigns (`CampaignHistory.html`) | Filter and inspect campaign status, execute or stop eligible campaigns, and open details. |
-| Campaign details (`campaign_details.html`) | Selected package, receipt status, timing, retries, history and campaign actions; existing firmware campaigns retain their original details. |
+| Campaign details (`campaign_details.html`) | Selected package, SGW status/ERC/raw report, timing, retries, history and campaign actions; existing firmware campaigns retain their original details. |
 | SGW traffic (`sgw_traffic.html`) | Live SGW packet-summary table with protocol and text filters, selectable decoded details and automatic scrolling when at the bottom. |
 
 ## Vehicle Inventory
 
-Select a VIN in the Vehicles list to open its details page. **Inventory details**
+Select **Details** in a vehicle's row to open its details page. **Inventory details**
 shows ECU ID, SGW serial number, HW part number, SGW SCOMO ID, unified SW part
 number, and the raw proxi model-year field. ANSI text and hexadecimal bytes are
 shown side by side; `*`/space padding is retained and control bytes appear as
@@ -62,13 +62,20 @@ folders to appear. Loading, empty, and error states are shown explicitly, with
 a refresh button. Creation sends one `package_name` and `target_ecu`, without
 uploading binaries or sending software versions.
 
-For now, packages are placeholders: TBM only acknowledges the folder name.
-Details and results show **Package Received (No Installation)** after receipt.
-No download, flashing, or vehicle-version change occurs.
+Provision `vsp.bin`, `dp.bin`, and `sig.bin` in
+`FOTA_DEMO/TBM_SW/Packages/<package_name>/` beside `TBM_SW_v2.0`. TBM pushes campaign JSON
+and these three files to SGW over four separate TCP connections. Acknowledgement
+is nonterminal: details/results show **Installed (SGW Confirmed)** only after an
+SGW `installed` report with ERC 0. Failed/nonzero-ERC reports use the normal
+failure flow without unsafe retransmission after SGW contact. Details show
+transfer stage, verified files, retryability, recovery instructions, status, ERC (including zero),
+and raw report; accepted reports remain in history. Historical receipt-only
+campaigns are labelled **Package Received (Legacy Receipt)**, not installed.
+No vehicle-version update is inferred, and no start-install command is sent.
 
 Execute queues a campaign as **Waiting for Matching VIN Ping**, even if
-the VIN is already connected. The TBM's next 30-second heartbeat resends its
-current-session manifest inventory. The server matches only the authenticated
+the VIN is already connected. TBM sends only type and VIN every 30 seconds;
+manifest inventory is retained from registration. The server matches only the authenticated
 VIN, heartbeat VIN, and campaign VIN before sending. Other inventory parameters
 remain available in vehicle details but are not compared or required for dispatch.
 No reconnect or new SGW file transfer is required. Scheduled campaigns and
