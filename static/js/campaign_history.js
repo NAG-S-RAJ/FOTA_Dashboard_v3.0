@@ -1,4 +1,4 @@
-const SERVER = "https://fota-server-v2-0.onrender.com";
+const SERVER = "https://fota-server-v3-0.onrender.com";
 
 let serverCampaignIds = new Set();
 let campaignRecords = new Map();
@@ -128,7 +128,8 @@ async function loadCampaigns() {
             const progress = state === "executed" ? 100 : progressMatch ?
                 Math.min(100, Math.max(0, Number(progressMatch[1]))) : 0;
             const createdLabel = campaignCreatedLabel(c);
-            const stateLabel = CAMPAIGN_STATES.find(item => item.key === state).label;
+            const stateLabel = c.package_name && c.status === "completed" ? "Package received" :
+                CAMPAIGN_STATES.find(item => item.key === state).label;
             const errorCode = escapeCampaignText(c.error_code || (state === "failed" ? ({
                 checksum_failed: "CHECKSUM_FAILED",
                 send_failed: "SEND_FAILED",
@@ -138,7 +139,7 @@ async function loadCampaigns() {
             const isWaitingVehicle = ["waiting_vehicle", "scheduled"].includes(String(c.status).trim().toLowerCase());
             const waitingLabel = String(c.status).trim().toLowerCase() === "scheduled" ?
                 "Scheduled for " + new Date(c.scheduled_at * 1000).toLocaleString() :
-                "Waiting for vehicle to connect";
+                "Waiting for matching VIN ping";
             const retryLabel = Number(c.max_retries) > 0 ? `Retry ${Number(c.retry_count) || 0} of ${Number(c.max_retries)}` : "";
             const detailsHref = serverCampaignIds.has(c.campaign_id) ?
                 "campaign_details.html?id=" + encodeURIComponent(c.campaign_id) : "";
@@ -151,9 +152,10 @@ async function loadCampaigns() {
                         <span class="campaignIdentifier">${c.campaign_id}</span>
                     </td>
                     <td data-label="Vehicle"><span class="campaignVin">${c.vin}</span></td>
-                    <td data-label="Firmware" class="campaignFirmware">
+                    <td data-label="Package / Firmware" class="campaignFirmware">${c.package_name ? `
+                        <span>${c.package_name}</span><small>${c.target_ecu} - receipt only</small>` : `
                         <span>${c.target_ecu !== "SPAAK" && c.sgw_target_version ? `SGW ${c.sgw_target_version}` : "-"}</span>
-                        <small>${c.target_ecu !== "SGW" && c.spaak_target_version ? `SPAAK ${c.spaak_target_version}` : "-"}</small>
+                        <small>${c.target_ecu !== "SGW" && c.spaak_target_version ? `SPAAK ${c.spaak_target_version}` : "-"}</small>`}
                     </td>
                     <td data-label="Created" class="campaignCreated">${createdLabel}</td>
                     <td data-label="Deployment" class="campaignDeployment">
@@ -185,7 +187,7 @@ async function loadCampaigns() {
             <table class="campaignTable">
                 <caption class="visuallyHidden">Campaigns ordered by creation time, newest first</caption>
                 <thead><tr><th scope="col">Campaign</th><th scope="col">Vehicle</th>
-                    <th scope="col">Firmware</th><th scope="col" aria-sort="descending">Created</th>
+                    <th scope="col">Package / Firmware</th><th scope="col" aria-sort="descending">Created</th>
                     <th scope="col">Deployment</th><th scope="col">Actions</th></tr></thead>
                 <tbody>${rows}</tbody>
             </table>`;

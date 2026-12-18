@@ -1,37 +1,6 @@
-const SERVER = "https://fota-server-v2-0.onrender.com";
+const SERVER = "https://fota-server-v3-0.onrender.com";
 let campaignCreationInProgress = false;
-
-async function uploadFirmware(file, ecu, version) {
-
-    const formattedVersion = Number(version).toFixed(1);
-
-    const extension = file.name.split(".").pop();
-
-    const renamedFile = new File(
-        [file],
-        `${ecu}_v${formattedVersion}.${extension}`,
-        {
-            type: file.type
-        }
-    );
-
-    const formData = new FormData();
-
-    formData.append(
-        "file",
-        renamedFile
-    );
-
-    const response = await fetch(
-        SERVER + "/upload",
-        {
-            method: "POST",
-            body: formData
-        }
-    );
-
-    return await response.json();
-}
+let availablePackages = new Set();
 
 async function createCampaign() {
     if (campaignCreationInProgress) return;
@@ -51,43 +20,8 @@ async function createCampaign() {
             "campaignName"
         ).value.trim();
 
-    const enableSGW =
-        document.getElementById(
-            "enableSGW"
-        ).checked;
-
-    const enableSPAAK =
-        document.getElementById(
-            "enableSPAAK"
-        ).checked;
-
-   let sgwVersion =
-    document.getElementById(
-        "sgwVersion"
-    ).value.trim();
-
-    let spaakVersion =
-        document.getElementById(
-            "spaakVersion"
-        ).value.trim();
-    
-    if (sgwVersion && !sgwVersion.includes(".")) {
-    sgwVersion = Number(sgwVersion).toFixed(1);
-    }
-    
-    if (spaakVersion && !spaakVersion.includes(".")) {
-        spaakVersion = Number(spaakVersion).toFixed(1);
-    }
-
-    const sgwFile =
-        document.getElementById(
-            "sgwFirmware"
-        ).files[0];
-
-    const spaakFile =
-        document.getElementById(
-            "spaakFirmware"
-        ).files[0];
+    const targetEcu = document.getElementById("targetEcu").value;
+    const packageName = document.getElementById("packageName").value;
 
     const enableRetry = document.querySelector('input[name="retryMode"]:checked').value === "limited";
     const retryCount = Number(document.getElementById("retryCount").value);
@@ -133,49 +67,15 @@ async function createCampaign() {
         return;
     }
 
-    if (!enableSGW && !enableSPAAK) {
-
-        alert("Select at least one ECU");
-
+    if (!["SGW", "SPAAK", "BOTH"].includes(targetEcu)) {
+        alert("Select an ECU");
+        return;
+    }
+    if (!availablePackages.has(packageName)) {
+        alert("Select an available package folder");
         return;
     }
 
-    if (enableSGW) {
-
-        if (!sgwVersion) {
-
-            alert("Enter SGW Target Version");
-
-            return;
-        }
-
-        if (!sgwFile) {
-
-            alert("Select SGW Firmware");
-
-            return;
-        }
-    }
-
-    if (enableSPAAK) {
-
-        if (!spaakVersion) {
-
-            alert("Enter SPAAK Target Version");
-
-            return;
-        }
-
-        if (!spaakFile) {
-
-            alert("Select SPAAK Firmware");
-
-            return;
-        }
-    }
-
-    let sgwFirmware = "";
-    let spaakFirmware = "";
     campaignCreationInProgress = true;
     const submitButton = document.getElementById("createCampaignButton");
     submitButton.disabled = true;
@@ -188,52 +88,12 @@ async function createCampaign() {
             return;
         }
 
-        if (enableSGW) {
-
-            const upload =
-                await uploadFirmware(
-                    sgwFile,
-                    "SGW",
-                    sgwVersion
-                );
-
-            if (upload.status !== "success") {
-
-                alert("Failed to upload SGW firmware");
-
-                return;
-            }
-
-            sgwFirmware = upload.file;
-        }
-
-        if (enableSPAAK) {
-
-            const upload =
-                await uploadFirmware(
-                    spaakFile,
-                    "SPAAK",
-                    spaakVersion
-                );
-
-            if (upload.status !== "success") {
-
-                alert("Failed to upload SPAAK firmware");
-
-                return;
-            }
-
-            spaakFirmware = upload.file;
-        }
-
         await createServerCampaign(SERVER, {
             campaign_id: campaignId,
             vin: vin,
             campaign_name: campaignName,
-            sgw_target_version: enableSGW ? sgwVersion : "",
-            spaak_target_version: enableSPAAK ? spaakVersion : "",
-            sgw_firmware: sgwFirmware,
-            spaak_firmware: spaakFirmware,
+            target_ecu: targetEcu,
+            package_name: packageName,
             max_retries: enableRetry ? retryCount : 0,
             initiation: initiation,
             scheduled_at: scheduledAt,
@@ -242,7 +102,7 @@ async function createCampaign() {
 
         alert(initiation === "scheduled" ?
             `Campaign scheduled. It will execute automatically at ${new Date(Number(scheduledAt) * 1000).toLocaleString()}.` :
-            "Campaign created. Open the campaign details and select Execute to start deployment.");
+            "Campaign created. Open the campaign details and select Execute to send the package name.");
         window.location = "CampaignHistory.html";
 
     }
@@ -262,8 +122,8 @@ async function createCampaign() {
 }
 
 const INITIATION_HINTS = {
-    immediate: "Campaign starts when you click Execute: pushed right away if the vehicle is online, otherwise on its next ping.",
-    scheduled: "Campaign executes automatically at the scheduled time (no Execute click). If the vehicle is offline then, it starts on its next ping."
+    immediate: "Execute queues the campaign. It starts on the matching VIN's next authenticated ping, even if already connected. Other inventory values are not compared.",
+    scheduled: "At the scheduled time (no Execute click), the campaign queues until the matching VIN's next authenticated ping. Other inventory values are not compared."
 };
 
 function updateAdvancedSettings(event) {
@@ -449,42 +309,7 @@ function autoGenerateCampaignFields() {
         `CMP_${vin}_${date}_${time}`;
 
     document.getElementById("campaignName").value =
-        `${vin} - Firmware Update`;
-}
-
-async function loadCurrentVersions() {
-
-    const vin = document.getElementById("vin").value;
-
-    if (!vin) {
-
-        document.getElementById("currentSGW").innerText = "--";
-        document.getElementById("currentSPAAK").innerText = "--";
-        return;
-    }
-
-    autoGenerateCampaignFields()
-
-    const response = await fetch(
-        SERVER + "/registered_tbm/" + vin
-    );
-
-    const tbm = await response.json();
-
-    document.getElementById("currentSGW").innerText =
-    tbm.sgw_version;
-
-    document.getElementById("currentSPAAK").innerText =
-        tbm.spaak_version;
-
-    // Auto-fill next target versions
-
-    document.getElementById("sgwVersion").value =
-        nextVersion(tbm.sgw_version);
-
-    document.getElementById("spaakVersion").value =
-        nextVersion(tbm.spaak_version);
-    refreshCampaignPreview();
+        `${vin} - Package Campaign`;
 }
 
 async function loadVINs() {
@@ -493,6 +318,7 @@ async function loadVINs() {
         fetch(SERVER + "/registered_tbms"),
         fetch(SERVER + "/tbms")
     ]);
+    if (!registeredResponse.ok || !onlineResponse.ok) throw new Error("Unable to load registered vehicles");
     const registered = await registeredResponse.json();
     const online = new Set((await onlineResponse.json()).online_tbms);
 
@@ -513,18 +339,42 @@ async function loadVINs() {
     });
 }
 
-function nextVersion(version) {
-
-    if (!version || version === "--")
-        return "";
-
-    const value = parseFloat(version);
-
-    if (isNaN(value))
-        return "";
-
-    return (value + 1.0).toFixed(1);
-
+async function loadPackages() {
+    const select = document.getElementById("packageName");
+    const status = document.getElementById("packageStatus");
+    const refresh = document.getElementById("reloadPackages");
+    const selected = select.value;
+    availablePackages.clear();
+    select.disabled = true;
+    refresh.disabled = true;
+    select.replaceChildren(new Option("Loading packages...", ""));
+    status.textContent = "Loading package folders from GitHub...";
+    status.dataset.error = "false";
+    refreshCampaignPreview();
+    try {
+        const response = await fetch(SERVER + "/packages", { cache: "no-store" });
+        const result = await response.json();
+        if (!response.ok) throw new Error(campaignResponseMessage(result, "Unable to load packages"));
+        if (!Array.isArray(result.packages) || !result.packages.every(name => typeof name === "string" && name)) {
+            throw new Error("Server returned an invalid package list");
+        }
+        availablePackages = new Set(result.packages);
+        select.replaceChildren(new Option(availablePackages.size ? "Select package" : "No packages available", ""));
+        availablePackages.forEach(name => select.add(new Option(name, name)));
+        select.disabled = !availablePackages.size;
+        if (availablePackages.has(selected)) select.value = selected;
+        status.textContent = availablePackages.size
+            ? "Folders from NAG-S-RAJ/Packages. Only the folder name is sent; no download or flashing."
+            : "No package folders found. Add folders containing a placeholder file to the repository, then refresh.";
+    } catch (error) {
+        console.error(error);
+        select.replaceChildren(new Option("Packages unavailable", ""));
+        status.textContent = "Unable to load packages: " + error.message;
+        status.dataset.error = "true";
+    } finally {
+        refresh.disabled = false;
+        refreshCampaignPreview();
+    }
 }
 
 function refreshCampaignPreview() {
@@ -536,38 +386,35 @@ function refreshCampaignPreview() {
     const scheduledTime = scheduledValue ? new Date(scheduledValue).getTime() : NaN;
     const launchReady = initiation !== "scheduled" ||
         Number.isFinite(scheduledTime) && scheduledTime > Date.now();
+    const targetEcu = document.getElementById("targetEcu").value;
+    const packageName = document.getElementById("packageName").value;
     const selectedEcus = ["SGW", "SPAAK"].map(name => {
-        const key = name.toLowerCase();
-        const enabled = document.getElementById("enable" + name).checked;
-        const version = document.getElementById(key + "Version").value.trim();
-        const file = document.getElementById(key + "Firmware").files[0];
+        const enabled = targetEcu === name || targetEcu === "BOTH";
         const previewRow = document.querySelector(`[data-preview-ecu="${name}"]`);
         const chip = document.querySelector(`[data-preview-chip="${name}"]`);
-        const state = document.getElementById(key + "SelectionState");
         previewRow.dataset.selected = String(enabled);
         chip.dataset.selected = String(enabled);
-        state.dataset.selected = String(enabled);
-        state.textContent = enabled ? "Included" : "Not selected";
         document.getElementById("preview" + name).textContent = enabled
-            ? `${version ? "v" + version : "Version needed"} · ${file ? file.name : "Firmware needed"}`
+            ? packageName || "Package needed"
             : "Not selected";
-        return { enabled, complete: enabled && Boolean(version) && Boolean(file) };
+        return { enabled };
     }).filter(ecu => ecu.enabled);
     const detailsReady = Boolean(vin && campaignId && campaignName);
-    const firmwareReady = selectedEcus.length > 0 && selectedEcus.every(ecu => ecu.complete);
+    const packageReady = selectedEcus.length > 0 && availablePackages.has(packageName);
     const completedSteps = [
         detailsReady,
-        detailsReady && firmwareReady,
-        detailsReady && firmwareReady && launchReady
+        detailsReady && packageReady,
+        detailsReady && packageReady && launchReady
     ];
     const readySteps = completedSteps.filter(Boolean).length;
     const progress = Math.round(readySteps / completedSteps.length * 100);
     const ready = readySteps === completedSteps.length;
 
-    document.getElementById("campaignPreviewTitle").textContent = campaignName || "New firmware campaign";
+    document.getElementById("campaignPreviewTitle").textContent = campaignName || "New package campaign";
     document.getElementById("previewCampaignId").textContent = campaignId || "Campaign ID will appear here";
     document.getElementById("previewVin").textContent = vin || "Choose a vehicle";
     document.getElementById("previewEcuCount").textContent = `${selectedEcus.length} selected`;
+    document.getElementById("previewPackage").textContent = packageName || "Choose a package";
     document.getElementById("previewLaunch").textContent = initiation === "scheduled"
         ? launchReady
             ? new Date(scheduledTime).toLocaleString(undefined, {
@@ -597,17 +444,8 @@ campaignForm.addEventListener("change", refreshCampaignPreview);
 refreshCampaignPreview();
 
 window.onload = () => {
-    ["SGW", "SPAAK"].forEach(ecu => {
-        const checkbox = document.getElementById("enable" + ecu);
-        const updateSelection = () => {
-            document.getElementById(ecu.toLowerCase() + "Version").disabled = !checkbox.checked;
-            document.getElementById(ecu.toLowerCase() + "Firmware").disabled = !checkbox.checked;
-            checkbox.closest(".ecuSection").dataset.enabled = String(checkbox.checked);
-            refreshCampaignPreview();
-        };
-        checkbox.addEventListener("change", updateSelection);
-        updateSelection();
-    });
+    document.getElementById("reloadPackages").addEventListener("click", loadPackages);
+    loadPackages();
     loadVINs().then(refreshCampaignPreview).catch(error => {
         console.error(error);
         document.getElementById("vin").innerHTML = '<option value="">Vehicles unavailable</option>';

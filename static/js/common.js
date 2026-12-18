@@ -16,11 +16,11 @@ function renderPlatformHeader() {
         ["index.html", "Overview"],
         ["registered_tbms.html", "Vehicles"],
         ["CampaignHistory.html", "Campaigns"],
-        ["firmware_repository.html", "Firmware repository"],
         ["sgw_traffic.html", "SGW Logs"]
     ];
     const isCreating = currentPage === "createCampaign.html";
     const inCampaigns = isCreating || currentPage === "campaign_details.html";
+    const inVehicles = currentPage === "vehicle_details.html";
     host.outerHTML = `<header class="dashboardHeader">
         <div class="dashboardHeaderInner">
             <a class="dashboardBrand" href="index.html" aria-label="OTA Platform dashboard">
@@ -34,7 +34,7 @@ function renderPlatformHeader() {
             </div>
         </div>
         <nav class="dashboardNav" aria-label="Main navigation">${links.map(([href, label]) =>
-            `<a href="${href}"${currentPage === href || inCampaigns && href === "CampaignHistory.html" ? ' aria-current="page"' : ""}>${label}</a>`
+            `<a href="${href}"${currentPage === href || inCampaigns && href === "CampaignHistory.html" || inVehicles && href === "registered_tbms.html" ? ' aria-current="page"' : ""}>${label}</a>`
         ).join("")}</nav>
     </header>`;
 }
@@ -85,8 +85,11 @@ function campaignResponseMessage(result, fallback) {
 
 async function createServerCampaign(server, campaign) {
     const params = new URLSearchParams({ execute: "false" });
-    ["campaign_id", "vin", "campaign_name", "sgw_target_version", "spaak_target_version",
-        "sgw_firmware", "spaak_firmware"].forEach(key => params.set(key, campaign[key] || ""));
+    const fields = campaign.package_name
+        ? ["campaign_id", "vin", "campaign_name", "target_ecu", "package_name"]
+        : ["campaign_id", "vin", "campaign_name", "sgw_target_version", "spaak_target_version",
+            "sgw_firmware", "spaak_firmware"];
+    fields.forEach(key => params.set(key, campaign[key] || ""));
     params.set("max_retries", String(campaign.max_retries || 0));
     params.set("initiation", campaign.initiation || "immediate");
     if (campaign.scheduled_at) params.set("scheduled_at", campaign.scheduled_at);

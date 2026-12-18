@@ -35,7 +35,7 @@ function parseSgwTrafficLog(line, position) {
 }
 
 if (document.getElementById("trafficRows")) {
-    const server = "https://fota-server-v2-0.onrender.com";
+    const server = "https://fota-server-v3-0.onrender.com";
     const rows = document.getElementById("trafficRows");
     const tableScroll = document.getElementById("trafficTableScroll");
     const search = document.getElementById("trafficSearch");

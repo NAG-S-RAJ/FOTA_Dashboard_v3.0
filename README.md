@@ -1,6 +1,6 @@
-# FOTA Dashboard v2
+# FOTA Dashboard v3
 
-The dashboard is a static HTML, CSS and JavaScript client for the v2 FOTA
+The dashboard is a static HTML, CSS and JavaScript client for the v3 FOTA
 server. It has no frontend build step or package installation.
 
 ## Run
@@ -15,12 +15,12 @@ Open `http://localhost:5500/login.html`. The demo login in `login.html` uses
 `admin` / `admin` and browser session storage; it is not production security.
 Do not expose this demo login as a production authentication mechanism.
 
-The page scripts currently use `https://fota-server-v2-0.onrender.com` as the
+The page scripts currently use `https://fota-server-v3-0.onrender.com` as the
 server URL. To use a different backend, update the URL in the individual page
 scripts under `static/js/`, including `sgw_traffic.js`. The browser must be able
 to reach the backend and its CORS policy must allow the dashboard origin.
-The v2 server setup and environment requirements are in
-`../../FOTA_Server/FOTA_Server_v2.0/README.md`.
+The v3 server setup and environment requirements are in
+`../../FOTA_Server/FOTA_Server_v3.0/README.md`.
 
 ## Pages
 
@@ -28,11 +28,52 @@ The v2 server setup and environment requirements are in
 | --- | --- |
 | Overview (`index.html`) | Connected and pending vehicles, campaign counts and distribution, approval actions, live activity and log download. |
 | Vehicles (`registered_tbms.html`) | Register vehicles, view connected status and versions, search and manage registered vehicles. |
-| Create campaign (`createCampaign.html`) | Select vehicle, firmware and target versions; configure immediate or scheduled initiation and retry limits, with a live deployment preview and setup progress. |
+| Vehicle details (`vehicle_details.html?vin=...`) | Per-VIN overview and Inventory details, showing six decoded manifest values and their hex bytes. Open by selecting a VIN in Vehicles. |
+| Create campaign (`createCampaign.html`) | Select VIN, ECU (SGW, SPAAK, or BOTH), and one GitHub package folder; configure initiation, scheduling, retries, and description. No version or firmware inputs. |
 | Campaigns (`CampaignHistory.html`) | Filter and inspect campaign status, execute or stop eligible campaigns, and open details. |
-| Campaign details (`campaign_details.html`) | Status, target firmware, timing, retries, history and available campaign actions. |
-| Firmware repository (`firmware_repository.html`) | Upload firmware and inspect latest releases and history from the configured repository. |
+| Campaign details (`campaign_details.html`) | Selected package, receipt status, timing, retries, history and campaign actions; existing firmware campaigns retain their original details. |
 | SGW traffic (`sgw_traffic.html`) | Live SGW packet-summary table with protocol and text filters, selectable decoded details and automatic scrolling when at the bottom. |
+
+## Vehicle Inventory
+
+Select a VIN in the Vehicles list to open its details page. **Inventory details**
+shows ECU ID, SGW serial number, HW part number, SGW SCOMO ID, unified SW part
+number, and the raw proxi model-year field. ANSI text and hexadecimal bytes are
+shown side by side; `*`/space padding is retained and control bytes appear as
+`\xNN`. The proxi field is not guessed or converted to a calendar year.
+
+The page reads `GET /registered_tbm/{vin}` from the configured server. Inventory
+is persisted by the updated v3 server after device authentication (and approval
+for a new VIN), so it remains visible offline. Use **Refresh details** after a
+vehicle reconnects with new manifests. Older/manual vehicle registrations show
+an explicit no-inventory state until a manifest-enabled TBM connects.
+Deploy the updated server and TBM along with this dashboard; an old server or
+failed request is reported explicitly rather than displayed as empty inventory.
+
+## Campaign Dispatch
+
+The package dropdown loads root-level folders from
+`https://github.com/NAG-S-RAJ/Packages` through the server's `GET /packages` API.
+The firmware-repository page, navigation entry, and its APIs have been removed.
+GitHub access remains server-side: reuse `GITHUB_TOKEN` on Render with read
+access to this repository. No token is stored in the dashboard.
+Files are excluded; Git-tracked placeholder files allow otherwise empty package
+folders to appear. Loading, empty, and error states are shown explicitly, with
+a refresh button. Creation sends one `package_name` and `target_ecu`, without
+uploading binaries or sending software versions.
+
+For now, packages are placeholders: TBM only acknowledges the folder name.
+Details and results show **Package Received (No Installation)** after receipt.
+No download, flashing, or vehicle-version change occurs.
+
+Execute queues a campaign as **Waiting for Matching VIN Ping**, even if
+the VIN is already connected. The TBM's next 30-second heartbeat resends its
+current-session manifest inventory. The server matches only the authenticated
+VIN, heartbeat VIN, and campaign VIN before sending. Other inventory parameters
+remain available in vehicle details but are not compared or required for dispatch.
+No reconnect or new SGW file transfer is required. Scheduled campaigns and
+retries also wait for a matching VIN ping; active deployment timers begin
+only when the package is dispatched.
 
 ## Live SGW Traffic
 
@@ -53,5 +94,6 @@ Use the TBM's saved capture in Wireshark for full packet inspection. The page
 shows an unavailable or access-denied state when `/logs` cannot be read.
 
 Campaign lists can show browser-stored pending campaigns when the server is
-unavailable; server-backed status requires a reachable server. GitHub firmware
-repository functions also require the corresponding server configuration.
+unavailable; server-backed status requires a reachable server. GitHub package
+listing also requires a reachable repository and appropriate token access for
+private repositories.

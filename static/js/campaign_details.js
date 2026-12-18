@@ -1,4 +1,4 @@
-const SERVER = "https://fota-server-v2-0.onrender.com";
+const SERVER = "https://fota-server-v3-0.onrender.com";
 const campaignId = new URLSearchParams(location.search).get("id") || "";
 let currentCampaign = null;
 let campaignActionInProgress = false;
@@ -17,7 +17,7 @@ const SUB_STATUS_LABELS = {
     executing: "Deployment In Progress",
     in_progress: "Deployment In Progress",
     waiting_retry: "Failed - Waiting for Retry",
-    waiting_vehicle: "Waiting for Vehicle to Connect",
+    waiting_vehicle: "Waiting for Matching VIN Ping",
     completed: "Completed",
     failed: "Failed",
     checksum_failed: "Checksum Failed",
@@ -41,6 +41,7 @@ function formatTime(value, fallback = "-") {
 
 function subStatus(status, campaign) {
     const value = String(status || "").trim().toLowerCase();
+    if (value === "completed" && campaign?.package_name) return "Package Received (No Installation)";
     if (value.startsWith("downloading")) return status;
     if (value === "scheduled" && campaign) {
         return "Scheduled for " + formatTime(campaign.scheduled_at) + " (executes automatically)";
@@ -98,7 +99,8 @@ function renderSummary(campaign, state) {
         campaign.target_ecu !== "SGW" && campaign.spaak_target_version ? `SPAAK to ${campaign.spaak_target_version}` : ""
     ].filter(Boolean).join(", ");
     document.getElementById("detailAction").textContent =
-        "Update Selected Software to Specific Versions" + (versions ? ` (${versions})` : "");
+        campaign.package_name ? `Send package ${campaign.package_name} (receipt only)` :
+            "Update Selected Software to Specific Versions" + (versions ? ` (${versions})` : "");
     const connection = document.getElementById("detailConnection");
     connection.textContent = campaign.vehicle_connected ? "Connected" : "Offline";
     connection.className = campaign.vehicle_connected ? "connectionOnline" : "connectionOffline";
@@ -140,12 +142,15 @@ function renderDetails(campaign) {
             ["Scheduled Start", campaign.initiation === "scheduled" ? formatTime(campaign.scheduled_at) : "-"],
             ["Retry", maxRetries ? `Limited (${maxRetries})` : "None"],
             ["Retries Used", maxRetries ? `${campaign.retry_count || 0} of ${maxRetries}` : "-"],
-            ["Retry Trigger", "Vehicle connected and pinging the server"],
+            ["Retry Trigger", "Authenticated ping with matching VIN"],
             ["Vehicle Connection", campaign.vehicle_connected ? "Connected" : "Offline"],
             ["Description", campaign.description || "-"]
         ])}
         <h3>Action</h3>
-        ${definitionRows([
+        ${definitionRows(campaign.package_name ? [
+            ["Action", "Send package folder name (receipt only; no download or flashing)"],
+            ["Package", campaign.package_name]
+        ] : [
             ["Action", "Update selected software to specific versions"],
             ["SGW Target Version", campaign.sgw_target_version || "-"],
             ["SPAAK Target Version", campaign.spaak_target_version || "-"]
@@ -153,18 +158,24 @@ function renderDetails(campaign) {
 }
 
 function renderResults(campaign, state) {
-    const ecus = [
+    const packageCampaign = Boolean(campaign.package_name);
+    const ecus = packageCampaign
+        ? ["SGW", "SPAAK"].filter(ecu => campaign.target_ecu === ecu || campaign.target_ecu === "BOTH")
+            .map(ecu => [ecu, "", campaign.package_name])
+        : [
         ["SGW", campaign.sgw_target_version, campaign.sgw_firmware],
         ["SPAAK", campaign.spaak_target_version, campaign.spaak_firmware]
     ].filter(([ecu, , firmware]) => firmware && (campaign.target_ecu === ecu || campaign.target_ecu === "BOTH"));
     document.getElementById("panel-results").innerHTML = `
         <h3>Results</h3>
         <table class="detailResultTable">
-            <thead><tr><th scope="col">ECU</th><th scope="col">Target Version</th><th scope="col">Firmware File</th><th scope="col">Result</th></tr></thead>
+            <thead><tr><th scope="col">ECU</th>${packageCampaign ? '<th scope="col">Package</th>' :
+                '<th scope="col">Target Version</th><th scope="col">Firmware File</th>'}<th scope="col">Result</th></tr></thead>
             <tbody>${ecus.map(([ecu, version, firmware]) => `<tr>
-                <td>${escapePlatformText(ecu)}</td><td>${escapePlatformText(version || "-")}</td>
-                <td><code>${escapePlatformText(firmware)}</code></td><td>${categoryBadge(CATEGORY_LABELS[state])}</td></tr>`).join("") ||
-                '<tr><td colspan="4">No firmware selected</td></tr>'}</tbody>
+                <td>${escapePlatformText(ecu)}</td>${packageCampaign ? "" : `<td>${escapePlatformText(version || "-")}</td>`}
+                <td><code>${escapePlatformText(firmware)}</code></td><td>${packageCampaign
+                    ? escapePlatformText(subStatus(campaign.status, campaign)) : categoryBadge(CATEGORY_LABELS[state])}</td></tr>`).join("") ||
+                `<tr><td colspan="${packageCampaign ? 3 : 4}">No ${packageCampaign ? "package" : "firmware"} selected</td></tr>`}</tbody>
         </table>
         <h3>Last Error</h3>
         ${definitionRows([

@@ -1,4 +1,4 @@
-const SERVER = "https://fota-server-v2-0.onrender.com";
+const SERVER = "https://fota-server-v3-0.onrender.com";
 
 let tbms = [];
 let onlineTBMs = [];
@@ -67,7 +67,7 @@ function renderTable(){
             `<time datetime="${added.toISOString()}">${escapePlatformText(added.toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }))}
                 <small>${escapePlatformText(added.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", timeZoneName: "short" }))}</small></time>` : "Unavailable";
         return `<tr>
-            <td data-label="VIN">${vin}</td>
+            <td data-label="VIN"><a href="vehicle_details.html?vin=${encodeURIComponent(tbm.vin)}">${vin}</a></td>
             <td data-label="Status"><span class="${online ? "status-online" : "status-offline"}">${online ? "Connected" : "Offline"}</span></td>
             <td data-label="SGW version">${escapePlatformText(tbm.sgw_version)}</td>
             <td data-label="SPAAK version">${escapePlatformText(tbm.spaak_version)}</td>

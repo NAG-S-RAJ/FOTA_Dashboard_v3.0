@@ -1,5 +1,8 @@
 .createPage input:disabled{ opacity:.5; cursor:not-allowed; }
 .createPage .ecuGrid{ margin-bottom:24px; }
+.createPage .packageSelection{ margin-bottom:24px; grid-template-columns:repeat(2, minmax(0, 1fr)); }
+.createPage .packageStatus{ margin:0 0 12px; color:var(--dash-muted); font-size:12px; overflow-wrap:anywhere; }
+.createPage .packageStatus[data-error="true"]{ color:#efb5a9; }
 
 .createPage .advancedSettings{ background:#1a1f20; border:1px solid var(--dash-line); border-radius:6px; padding:0 20px; }
 .createPage .advancedSettings[open]{ padding-bottom:18px; }
@@ -52,6 +55,7 @@
 .createPage .advancedRow:last-child{ align-items:start; }
 .createPage .advancedRow:last-child .advancedLabel{ padding-top:10px; }
 @media (max-width: 760px){
+    .createPage .packageSelection{ grid-template-columns:minmax(0, 1fr); }
     .createPage .advancedRow{ grid-template-columns:minmax(0, 1fr); gap:8px; }
     .createPage .advancedLabel{ text-align:left; }
     .createPage .advancedHint{ margin-left:0; }

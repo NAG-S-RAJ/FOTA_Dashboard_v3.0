@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="static/images/logo_WithoutText.png?v=2" sizes="32x32" type="image/png">
+<title>Vehicle details</title>
+<link rel="stylesheet" href="static/css/styles.css?v=13">
+<link rel="stylesheet" href="static/css/vehicle_details.css">
+</head>
+<body class="dashboardPage workspacePage vehicleDetailsPage">
+<div id="platformHeader"></div>
+<main class="container">
+    <nav class="vehicleBreadcrumb" aria-label="Breadcrumb">
+        <a href="registered_tbms.html">Vehicles</a>
+        <span aria-hidden="true">&gt;</span>
+        <span>Vehicle details</span>
+    </nav>
+    <div class="pageTitle">
+        <h1>Vehicle details</h1>
+        <p id="vehicleVin">Loading vehicle...</p>
+    </div>
+    <button id="refreshVehicle" class="primary" type="button">Refresh details</button>
+    <p id="vehicleDetailStatus" role="status" aria-live="polite"></p>
+    <section id="vehicleSummary" class="card" aria-labelledby="vehicleSummaryTitle" hidden>
+        <h2 id="vehicleSummaryTitle">Vehicle overview</h2>
+        <dl class="vehicleOverview">
+            <dt>VIN</dt><dd id="overviewVin"></dd>
+            <dt>Connection</dt><dd id="overviewConnection"></dd>
+            <dt>SGW version</dt><dd id="overviewSgw"></dd>
+            <dt>SPAAK version</dt><dd id="overviewSpaak"></dd>
+            <dt>Registered</dt><dd id="overviewRegistered"></dd>
+        </dl>
+    </section>
+    <section id="vehicleInventory" class="card" aria-labelledby="inventoryTitle" hidden>
+        <h2 id="inventoryTitle">Inventory details</h2>
+        <p id="inventoryEmpty" hidden>No inventory received. Connect this VIN using manifest-enabled TBM software.</p>
+        <div id="inventoryTableContainer" class="inventoryTableContainer" hidden>
+            <table class="inventoryTable">
+                <thead><tr><th scope="col">Field</th><th scope="col">Decoded ANSI value</th><th scope="col">Hex bytes</th></tr></thead>
+                <tbody id="inventoryRows"></tbody>
+            </table>
+            <p class="inventoryNote">Padding is preserved. Control bytes are shown as \xNN. Proxi model year is the raw manifest field; no calendar-year mapping is defined.</p>
+        </div>
+    </section>
+</main>
+<script src="static/js/common.js?v=10"></script>
+<script src="static/js/vehicle_details.js?v=2"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-const SERVER = "https://fota-server-v2-0.onrender.com";
+const SERVER = "https://fota-server-v3-0.onrender.com";
 
 const dashboardHealth = { pending: null, vehicles: null, campaigns: null, logs: null, database: null };
 const pendingVehicleActions = new Map();

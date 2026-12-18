@@ -1,0 +1,19 @@
+.vehicleBreadcrumb { display: flex; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--dash-muted); }
+.vehicleBreadcrumb a { color: var(--dash-accent); }
+.vehicleDetailsPage .pageTitle p { overflow-wrap: anywhere; font-family: Consolas, monospace; }
+#vehicleDetailStatus { margin: 16px 0; color: var(--dash-muted); font-size: 13px; }
+.vehicleOverview { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(0, 3fr); gap: 12px 20px; font-size: 14px; }
+.vehicleOverview dt { color: var(--dash-muted); }
+.vehicleOverview dd { margin: 0; overflow-wrap: anywhere; }
+.inventoryTableContainer { max-width: 100%; overflow-x: auto; }
+.inventoryTable { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+.inventoryTable th, .inventoryTable td { text-align: left; vertical-align: top; padding: 14px 12px; border-bottom: 1px solid var(--dash-line); overflow-wrap: anywhere; }
+.inventoryTable th { color: var(--dash-muted); font-weight: 500; }
+.inventoryTable th:first-child { width: 22%; }
+.inventoryTable code { font-family: Consolas, monospace; white-space: pre-wrap; }
+.inventoryNote, #inventoryEmpty { margin: 16px 0; color: var(--dash-muted); font-size: 12px; line-height: 1.6; }
+@media (max-width: 640px) {
+    .vehicleOverview { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .vehicleOverview dd { margin-bottom: 12px; }
+    .inventoryTable { min-width: 580px; }
+}
