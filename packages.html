@@ -6,7 +6,7 @@
 <link rel="icon" href="static/images/logo_WithoutText.png?v=2" sizes="32x32" type="image/png">
 <title>Packages | FOTA Platform 3.0</title>
 <link rel="stylesheet" href="static/css/styles.css?v=14">
-<link rel="stylesheet" href="static/css/packages.css?v=1">
+<link rel="stylesheet" href="static/css/packages.css?v=3">
 </head>
 <body class="dashboardPage workspacePage packagesPage">
 <div id="platformHeader"></div>
@@ -16,6 +16,24 @@
         <p>Browse the GitHub package repository and publish new folders for campaign selection.</p>
     </header>
     <div class="packagesWorkspace">
+        <section class="packagesPanel packageUploadPanel" aria-labelledby="packageUploadTitle">
+            <h2 id="packageUploadTitle">Add a package</h2>
+            <p class="packageMessage" id="packageUploadHint">Choose a folder containing exactly <code>vsp.bin</code>, <code>dp.bin</code>, and <code>sig.bin</code>.</p>
+            <form id="packageUpload" autocomplete="off">
+                <fieldset id="packageUploadFields" disabled>
+                    <label for="packageFolder">Package folder</label>
+                    <div class="packageUploadRow">
+                        <input id="packageFolder" type="file" webkitdirectory required aria-describedby="packageUploadHint packageSelection packageSizeLimit">
+                        <button id="publishPackage" class="primary" type="submit" disabled>Publish package</button>
+                    </div>
+                    <p id="packageSizeLimit" class="packageMessage"></p>
+                    <p id="packageSelection" class="packageMessage" role="status"></p>
+                </fieldset>
+            </form>
+            <p id="packageUploadStatus" class="packageMessage" role="status">Checking upload availability...</p>
+            <p class="packageLocalNote">Publishing does not copy binaries to TBM. Place the same folder in the TBM's local Packages directory before running a campaign.</p>
+        </section>
+
         <section class="packagesPanel" aria-labelledby="packageListTitle">
             <div class="packagesHeading">
                 <div>
@@ -27,28 +45,10 @@
             <p id="packageListStatus" class="packageMessage" role="status">Loading package folders...</p>
             <ul id="packageList" class="packageList" aria-labelledby="packageListTitle"></ul>
         </section>
-
-        <section class="packagesPanel" aria-labelledby="packageUploadTitle">
-            <h2 id="packageUploadTitle">Add a package</h2>
-            <p class="packageMessage" id="packageUploadHint">Choose a folder containing exactly <code>vsp.bin</code>, <code>dp.bin</code>, and <code>sig.bin</code>.</p>
-            <form id="packageUpload" autocomplete="off">
-                <fieldset id="packageUploadFields" disabled>
-                    <div>
-                        <label for="packageFolder">Package folder</label>
-                        <input id="packageFolder" type="file" webkitdirectory required aria-describedby="packageUploadHint packageSelection packageSizeLimit">
-                        <p id="packageSizeLimit" class="packageMessage"></p>
-                        <p id="packageSelection" class="packageMessage" role="status"></p>
-                    </div>
-                    <button id="publishPackage" class="primary" type="submit" disabled>Publish package</button>
-                </fieldset>
-            </form>
-            <p id="packageUploadStatus" class="packageMessage" role="status">Checking upload availability...</p>
-            <p class="packageLocalNote">Publishing does not copy binaries to TBM. Place the same folder in the TBM's local Packages directory before running a campaign.</p>
-        </section>
     </div>
 </main>
 <footer class="footer">Bosch Engineering Demo &bull; FOTA Platform 3.0</footer>
 <script src="static/js/common.js?v=13"></script>
-<script src="static/js/packages.js?v=2"></script>
+<script src="static/js/packages.js?v=3"></script>
 </body>
 </html>

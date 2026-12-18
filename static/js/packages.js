@@ -65,11 +65,53 @@ async function loadPackageFiles(name, panel) {
     }
 }
 
+async function downloadPackage(name, button) {
+    button.disabled = true;
+    button.textContent = "Downloading...";
+    try {
+        const response = await fetch(`${SERVER}/packages/${encodeURIComponent(name)}/download`,
+            { cache: "no-store", signal: AbortSignal.timeout(120000) });
+        if (!response.ok) {
+            const result = response.headers.get("content-type")?.includes("application/json") ? await response.json() : {};
+            throw new Error(campaignResponseMessage(result, "The package download failed."));
+        }
+        if (!response.headers.get("content-type")?.includes("application/zip")) {
+            throw new Error("The server did not return a package archive.");
+        }
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${name}.zip`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+        const message = error.name === "TimeoutError" || error instanceof TypeError
+            ? "The server could not be reached." : error.message;
+        packageMessage(packageListStatus, `Unable to download ${name}: ${message}`, "error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Download";
+    }
+}
+
 function packageListItem(name) {
     const item = document.createElement("li");
     const details = document.createElement("details");
     const summary = document.createElement("summary");
-    summary.textContent = name;
+    const label = document.createElement("span");
+    label.textContent = name;
+    const download = document.createElement("button");
+    download.type = "button";
+    download.className = "secondary packageDownload";
+    download.textContent = "Download";
+    download.setAttribute("aria-label", `Download ${name} as zip`);
+    download.addEventListener("click", event => {
+        event.preventDefault();
+        downloadPackage(name, download);
+    });
+    summary.append(label, download);
     const panel = document.createElement("div");
     panel.className = "packageFiles";
     const status = document.createElement("p");

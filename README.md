@@ -58,7 +58,8 @@ failed request is reported explicitly rather than displayed as empty inventory.
 ## Package Repository
 
 Use **Packages** to browse the configured repository. Expand a folder to see
-its files, sizes, and which required binaries are missing or empty. To add
+its files, sizes, and which required binaries are missing or empty. Select
+**Download** on a folder to save its files as a `.zip`. To add
 a folder, select it with the folder picker; the three nonempty files must be
 at the top level and each at most 25 MiB. Select **Publish package**. An
 existing folder will not be overwritten. Publishing requires the updated server
