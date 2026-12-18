@@ -44,7 +44,9 @@
 }
 
 @media (min-width: 761px) {
-    #tbmTable :is(th, td):not(:first-child) { width: 1%; white-space: nowrap; }
+    #tbmTable :is(th, td):not(:nth-child(3)):not([colspan]) { width: 1%; }
+    #tbmTable :is(th, td):not(:first-child) { white-space: nowrap; }
+    .vehicleVin { display: inline-block; width: max-content; max-width: min(42vw, 36ch); }
     #tbmTable :is(th, td):last-child { padding-right: 16px; text-align: right; }
     .vehicleActions { flex-wrap: nowrap; justify-content: flex-end; }
 }
